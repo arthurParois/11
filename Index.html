@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 Septembre 2001 — Dossier Critique Complet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5f0e8;
+  --cream2: #ede7d9;
+  --cream3: #e4dccb;
+  --parchment: #d9ceb8;
+  --gold: #b8943f;
+  --gold-light: #d4aa55;
+  --gold-pale: #f0e4c0;
+  --ink: #1c1710;
+  --ink2: #2e2720;
+  --ink3: #3d3528;
+  --muted: #7a6e5f;
+  --muted2: #a09080;
+  --col-alt-bg: #b8943f10;
+  --col-alt-border: #b8943f40;
+  --col-off-bg: #4a6b8a10;
+  --col-off-border: #4a6b8a40;
+  --blue: #3a5f7a;
+  --blue-light: #5880a0;
+  --shadow: 0 2px 24px rgba(28,23,16,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-weight:300;
+  font-size:18px;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0; opacity:0.4;
+}
+.progress-bar {
+  position:fixed; top:0; left:0; height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  z-index:1000; width:0%; transition:width 0.1s linear;
+}
+header {
+  background:var(--ink); position:sticky; top:0; z-index:100;
+  border-bottom:3px solid var(--gold);
+}
+.header-inner {
+  max-width:1380px; margin:0 auto;
+  padding:0 clamp(1.5rem,5vw,5rem);
+  display:flex; align-items:center; justify-content:space-between;
+  height:60px; gap:2rem;
+}
+.site-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem; font-weight:600; color:var(--cream);
+  letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;
+}
+.site-logo span { color:var(--gold-light); }
+nav { display:flex; overflow-x:auto; scrollbar-width:none; }
+nav a {
+  color:var(--muted2); text-decoration:none;
+  font-family:'DM Mono',monospace; font-size:0.58rem;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:0 0.75rem; height:60px;
+  display:flex; align-items:center;
+  border-bottom:2px solid transparent; transition:all 0.2s; white-space:nowrap;
+}
+nav a:hover { color:var(--gold-light); border-bottom-color:var(--gold); }
+.hero {
+  background:var(--ink2); position:relative; overflow:hidden;
+  padding:clamp(4rem,9vw,8rem) clamp(1.5rem,5vw,5rem) clamp(3rem,6vw,5rem);
+}
+.hero::after {
+  content:'2001';
+  position:absolute; bottom:-2rem; right:-1rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(8rem,22vw,22rem); font-weight:700;
+  color:rgba(184,148,63,0.05); line-height:1;
+  pointer-events:none; user-select:none; letter-spacing:-0.05em;
+}
+.hero-inner { max-width:1380px; margin:0 auto; position:relative; z-index:1; }
+.hero-rule { width:60px; height:2px; background:var(--gold); margin-bottom:2rem; }
+.hero-eyebrow {
+  font-family:'DM Mono',monospace; font-size:0.65rem;
+  letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--gold-light); margin-bottom:1.5rem;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,6.5vw,6rem); font-weight:700;
+  line-height:1.0; letter-spacing:-0.01em; color:var(--cream); max-width:820px;
+}
+.hero h1 em { font-style:italic; font-weight:300; color:var(--gold-light); }
+.hero-sub { max-width:620px; margin-top:2rem; color:var(--muted2); font-size:1.05rem; line-height:1.85; }
+.disclaimer {
+  margin-top:2.5rem; padding:1.2rem 1.75rem;
+  border-left:3px solid var(--gold); background:rgba(184,148,63,0.08);
+  font-size:0.9rem; color:var(--muted2); max-width:680px;
+  font-style:italic; line-height:1.7;
+}
+.legend { background:var(--cream2); border-bottom:1px solid var(--parchment); padding:1.5rem clamp(1.5rem,5vw,5rem); }
+.legend-inner { max-width:1380px; margin:0 auto; display:flex; gap:2.5rem; flex-wrap:wrap; align-items:center; }
+.legend-item { display:flex; align-items:center; gap:0.75rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+.badge { display:inline-block; padding:0.3em 0.85em; border-radius:2px; font-family:'DM Mono',monospace; font-size:0.6rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; }
+.badge-alt { background:var(--col-alt-bg); color:var(--gold); border:1px solid var(--col-alt-border); }
+.badge-off { background:var(--col-off-bg); color:var(--blue-light); border:1px solid var(--col-off-border); }
+.ranking-note-unused2 { max-width:1380px; margin:0 auto; padding:2rem clamp(1.5rem,5vw,5rem) 1rem; }
+.ranking-note-unused { font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; padding:1rem 1.25rem; border:1px solid var(--parchment); background:var(--cream2); display:inline-block; }
+.ranking-note span { color:var(--gold); }
+.toc-section { padding:1.5rem clamp(1.5rem,5vw,5rem) 3rem; max-width:1380px; margin:0 auto; }
+.section-label { font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; }
+.toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); border:1px solid var(--parchment); background:var(--cream2); box-shadow:var(--shadow); }
+.toc-item { padding:0.9rem 1.25rem; border-right:1px solid var(--parchment); border-bottom:1px solid var(--parchment); text-decoration:none; color:var(--muted); font-family:'Crimson Pro',serif; font-size:0.92rem; transition:all 0.2s; display:flex; align-items:center; gap:1rem; }
+.toc-item:hover { background:var(--gold-pale); color:var(--ink); }
+.toc-num { font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--gold); flex-shrink:0; }
+.toc-impact-unused { margin-left:auto; display:flex; gap:2px; }
+.dot-unused { width:6px; height:6px; border-radius:50%; background:var(--parchment); }
+.dot-unused-active { background:var(--gold); }
+hr.divider { border:none; border-top:1px solid var(--parchment); margin:0 clamp(1.5rem,5vw,5rem); }
+.section-block { max-width:1380px; margin:0 auto; padding:0 clamp(1.5rem,5vw,5rem); }
+.category-header { padding:4.5rem 0 2.5rem; border-bottom:2px solid var(--gold); display:flex; align-items:flex-end; gap:2rem; flex-wrap:wrap; }
+.cat-number { font-family:'Cormorant Garamond',serif; font-size:4rem; font-weight:700; color:var(--gold); line-height:1; opacity:0.3; flex-shrink:0; }
+.cat-eyebrow { font-family:'DM Mono',monospace; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+.cat-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3.5vw,3rem); font-weight:700; line-height:1.1; color:var(--ink); }
+.impact-bar-unused { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem; flex-shrink:0; }
+.impact-label-unused { font-family:'DM Mono',monospace; font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted2); }
+.impact-dots-unused { display:flex; gap:4px; }
+.impact-dot-unused { width:10px; height:10px; border-radius:50%; background:var(--parchment); }
+.impact-dot-unused-active { background:var(--gold); }
+.argument-card { border-bottom:1px solid var(--parchment); padding:2.5rem 0; opacity:0; animation:fadeUp 0.5s ease forwards; animation-play-state:paused; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);} }
+.argument-card.visible-card { animation-play-state:running; }
+.arg-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,2vw,1.45rem); font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:0.3rem 0; line-height:1.3; color:var(--ink2); transition:color 0.2s; }
+.arg-title:hover { color:var(--gold); }
+.toggle-btn { flex-shrink:0; width:28px; height:28px; border:1px solid var(--parchment); background:var(--cream2); display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:1rem; color:var(--muted); border-radius:50%; transition:all 0.25s; margin-top:0.1rem; }
+.arg-title.open .toggle-btn { background:var(--gold); color:white; border-color:var(--gold); transform:rotate(45deg); }
+.arg-body { display:none; margin-top:1.5rem; gap:2px; grid-template-columns:1fr 1fr; }
+.arg-body.visible { display:grid; }
+@media(max-width:780px){.arg-body.visible{grid-template-columns:1fr;}nav{display:none;}}
+.col { padding:2rem 2.25rem; position:relative; }
+.col-alt { background:var(--col-alt-bg); border:1px solid var(--col-alt-border); border-left:4px solid var(--gold); }
+.col-off { background:var(--col-off-bg); border:1px solid var(--col-off-border); border-left:4px solid var(--blue); }
+.col-header { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; padding-bottom:0.75rem; border-bottom:1px solid var(--parchment); }
+.col p { font-size:1rem; line-height:1.85; color:var(--ink3); margin-bottom:1rem; }
+.col p:last-of-type { margin-bottom:0; }
+.col em { font-style:italic; color:var(--ink2); }
+.col strong { font-weight:600; color:var(--ink); }
+.col ul { margin:0.75rem 0 1rem 1.25rem; }
+.col ul li { font-size:1rem; line-height:1.75; color:var(--ink3); margin-bottom:0.3rem; }
+.sources { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--parchment); }
+.sources-label { font-family:'DM Mono',monospace; font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted2); margin-bottom:0.5rem; }
+.sources a,.sources span { display:block; font-size:0.8rem; color:var(--muted); text-decoration:none; line-height:1.65; font-family:'DM Mono',monospace; padding-left:0.75rem; border-left:1px solid var(--parchment); margin-bottom:0.2rem; transition: color 0.15s, border-left-color 0.15s; }
+.sources a[href] { color:var(--blue-light); border-left-color: var(--blue-light); }
+.sources a[href]:hover { color:var(--gold); border-left-color:var(--gold); text-decoration:underline; }
+.sources a:hover { color:var(--gold); }
+.note-card-unused { background:var(--cream2); border:1px solid var(--parchment); border-left:4px solid var(--muted2); padding:1.25rem 1.75rem; margin:2rem 0 1rem; font-size:0.95rem; color:var(--muted); font-style:italic; line-height:1.7; }
+footer { background:var(--ink); margin-top:6rem; padding:3rem clamp(1.5rem,5vw,5rem); border-top:3px solid var(--gold); }
+.footer-inner { max-width:1380px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+footer p { font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; color:var(--muted); text-transform:uppercase; }
+
+/* ── BENEFICES SECTION ── */
+.benefices-section {
+  background: var(--ink2);
+  padding: clamp(3rem,7vw,6rem) clamp(1.5rem,5vw,5rem);
+  border-bottom: 3px solid var(--gold);
+}
+.benefices-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+.benefices-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+.benefices-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem,4.5vw,3.8rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+}
+.benefices-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+}
+.benefices-intro {
+  color: var(--muted2);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 760px;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+.ben-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+.ben-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border, #2a2a2a);
+  cursor: pointer;
+  color: var(--muted2);
+  background: transparent;
+  transition: all 0.2s;
+  border-bottom: none;
+}
+.ben-tab:hover { color: var(--gold-light); }
+.ben-tab.active { background: var(--surface2, #1e1e1e); color: var(--gold-light); border-bottom: 2px solid var(--gold); }
+.ben-panels {
+  border: 1px solid #2a2a2a;
+}
+.ben-panel {
+  display: none;
+  padding: 0;
+}
+.ben-panel.active { display: block; }
+.ben-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media(max-width:900px){ .ben-grid { grid-template-columns: 1fr; } }
+.ben-col {
+  padding: 2.5rem 2.5rem;
+}
+.ben-col-gain {
+  background: rgba(184,148,63,0.06);
+  border-right: 1px solid #2a2a2a;
+  border-left: 4px solid var(--gold);
+}
+.ben-col-loss {
+  background: rgba(58,95,122,0.06);
+  border-left: 4px solid var(--blue);
+}
+.ben-col-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+.ben-col-gain .ben-col-title { color: var(--gold); }
+.ben-col-loss .ben-col-title { color: var(--blue-light); }
+.ben-item {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid #2a2a2a22;
+}
+.ben-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.ben-item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.ben-item-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  color: var(--muted2);
+  line-height: 1.75;
+}
+.ben-item-body strong { color: var(--cream); font-weight: 600; }
+.ben-verdict {
+  background: #111;
+  border-top: 1px solid #2a2a2a;
+  padding: 1.75rem 2.5rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  color: var(--muted2);
+  line-height: 1.75;
+  font-style: italic;
+}
+.ben-verdict strong { color: var(--gold-light); font-style: normal; }
+
+/* ── SOURCES INDEX SECTION ── */
+.sources-index {
+  background: var(--cream2);
+  border-top: 3px solid var(--gold);
+  padding: clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,5rem);
+}
+.sources-index-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+.si-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem,3vw,2.8rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.si-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+.si-cats {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.si-cat-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4em 1em;
+  border: 1px solid var(--parchment);
+  background: var(--cream);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.si-cat-btn:hover, .si-cat-btn.active {
+  background: var(--gold);
+  color: white;
+  border-color: var(--gold);
+}
+.si-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 0;
+  border: 1px solid var(--parchment);
+}
+.si-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1.2rem;
+  border-right: 1px solid var(--parchment);
+  border-bottom: 1px solid var(--parchment);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.si-item:hover { background: var(--gold-pale); }
+.si-item-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.92rem;
+  color: var(--ink2);
+  line-height: 1.35;
+}
+.si-item-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.si-item-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--blue-light);
+  word-break: break-all;
+}
+
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="site-logo">Dossier <span>11 · 09 · 2001</span></div>
+    <nav>
+      <a href="#acier">Acier</a>
+      <a href="#wtc7">WTC 7</a>
+      <a href="#pilotes">Pilotes</a>
+      <a href="#renseignement">Renseignement</a>
+      <a href="#tours">Tours</a>
+      <a href="#amiante">Amiante</a>
+      <a href="#financement">Financement</a>
+      <a href="#absences">Absences</a>
+      <a href="#israeliens">Israéliens</a>
+      <a href="#pentagon">Pentagone</a>
+      <a href="#vol93">Vol 93</a>
+      <a href="#ecole">École Booker</a><a href="#sources-index">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-rule"></div>
+    <div class="hero-eyebrow">Analyse critique &amp; strictement équilibrée — Version détaillée</div>
+    <h1>Le 11 Septembre —<br><em>Vérité officielle</em><br>contre récits alternatifs</h1>
+    <p class="hero-sub">Ce dossier confronte, argument par argument et sans position éditoriale, les thèses alternatives aux conclusions des enquêtes officielles, des experts indépendants et de la communauté scientifique. Chaque point est développé en détail avec ses sources pour vous permettre de former votre propre opinion.</p>
+    <div class="disclaimer">Ce site n'endosse aucune théorie. Il vise à donner au lecteur l'ensemble des éléments pour forger son propre jugement. Chaque argument est sourcé des deux côtés avec le maximum de détails disponibles.</div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-inner">
+    <div class="legend-item"><span class="badge badge-alt">Thèse alternative</span> Arguments remettant en question le récit officiel</div>
+    <div class="legend-item"><span class="badge badge-off">Version officielle</span> Réponses des enquêtes, experts &amp; institutions</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION BÉNÉFICES / PERTES -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="benefices-section">
+  <div class="benefices-inner">
+    <div class="benefices-eyebrow">Analyse géopolitique &amp; contextuelle</div>
+    <div class="benefices-title">Qui a <em>gagné</em>, qui a <em>perdu</em> —<br>les conséquences du 11 septembre</div>
+    <p class="benefices-intro">
+      Cette section ne prend pas position sur l'origine des attaques. Elle expose froidement les bénéfices concrets et les pertes réelles enregistrés par les deux acteurs les plus cités dans les théories alternatives — le gouvernement américain et le gouvernement israélien. Un État malveillant qui aurait tout organisé aurait effectivement beaucoup à gagner. Un État démocratique victime aurait lui aussi à perdre. Les deux cas sont documentés ci-dessous pour vous permettre d'apprécier la solidité de chaque prémisse.
+    </p>
+
+    <div class="ben-tabs">
+      <button class="ben-tab active" onclick="showPanel('us')">🇺🇸 Gouvernement américain</button>
+      <button class="ben-tab" onclick="showPanel('il')">🇮🇱 Gouvernement israélien</button>
+    </div>
+
+    <div class="ben-panels">
+
+      <!-- PANEL USA -->
+      <div class="ben-panel active" id="panel-us">
+        <div class="ben-grid">
+          <div class="ben-col ben-col-gain">
+            <div class="ben-col-title">Ce qu'un État autoritaire y aurait gagné</div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Contrôle de la population par la peur — le Patriot Act</div>
+              <div class="ben-item-body">Signé le 26 octobre 2001, soit 45 jours après les attaques, le <strong>USA PATRIOT Act</strong> a radicalement élargi les pouvoirs de surveillance de l'État sur ses propres citoyens : écoutes sans mandat judiciaire préalable, accès aux dossiers médicaux et bancaires, surveillance d'Internet, détention sans inculpation. Edward Snowden révélera en 2013 l'ampleur réelle de ce dispositif — la NSA collectait massivement les métadonnées téléphoniques de l'ensemble de la population américaine. Pour un État voulant surveiller sa population, le 11 septembre a fourni le prétexte juridique parfait.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Le contrôle des ressources pétrolières : Afghanistan &amp; Irak</div>
+              <div class="ben-item-body">Les attaques ont fourni la justification pour deux guerres majeures. <strong>L'Afghanistan</strong> (oct. 2001) a permis l'installation de bases militaires américaines dans une région stratégique pour le pipeline TAPI (Turkménistan-Afghanistan-Pakistan-Inde) et le contrôle du corridor énergétique centre-asiatique. <strong>L'Irak</strong> (mars 2003), dont le lien avec Al-Qaïda était inexistant (confirmé par la Commission 9/11), possédait les <strong>2e réserves pétrolières mondiales</strong> (112 milliards de barils). Les contrats pétroliers post-invasion ont bénéficié massivement à des entreprises américaines (Halliburton, ExxonMobil, etc.). Dick Cheney, ancien PDG d'Halliburton, était vice-président. L'entreprise a décroché des contrats gouvernementaux dépassant 39 milliards de dollars pendant le conflit.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">L'hégémonie militaire et le complexe militaro-industriel</div>
+              <div class="ben-item-body">Le budget de la Défense américaine est passé de <strong>300 milliards en 2001 à plus de 700 milliards en 2010</strong>. Les industries d'armement (Lockheed Martin, Raytheon, Boeing Defense, General Dynamics) ont enregistré des profits record sur deux décennies. Le concept de <strong>« guerre globale contre le terrorisme »</strong> (GWOT) a institutionnalisé un état d'urgence permanent permettant des dépenses militaires extraordinaires et une présence militaire mondiale sans précédent en temps de paix.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La consolidation du pouvoir exécutif</div>
+              <div class="ben-item-body">L'administration Bush a considérablement élargi les prérogatives de l'exécutif au détriment du Congrès et du judiciaire : <strong>pouvoirs de guerre sans déclaration formelle du Congrès</strong>, théorie du « commander-in-chief » permettant de contourner les lois sur la torture (memos Bybee/Yoo, 2002), création du Département de la Sécurité Intérieure (DHS), expansion des <strong>tribunaux militaires</strong> et de la prison de Guantánamo hors du cadre juridique ordinaire. Le projet PNAC (Project for a New American Century), signé en 1997 par Cheney, Rumsfeld, Wolfowitz et d'autres futurs responsables Bush, décrivait exactement ce programme — et notait qu'il nécessiterait <em>« un événement catalyseur, comme un nouveau Pearl Harbor »</em> pour être accepté par le public américain.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Le contrôle de l'agenda médiatique et politique mondial</div>
+              <div class="ben-item-body">Le concept de <strong>« Vous êtes avec nous ou contre nous »</strong> (Bush, 20 sept. 2001) a restructuré les alliances mondiales selon un axe binaire favorable aux intérêts américains. La rhétorique de la « guerre contre le terrorisme » a servi à délégitimer des mouvements d'opposition dans de nombreux pays — y compris des résistances légitimes — sous l'étiquette « terroriste ». L'agenda de l'OTAN a été redéfini pour inclure des opérations hors zone traditionnelle.</div>
+            </div>
+          </div>
+
+          <div class="ben-col ben-col-loss">
+            <div class="ben-col-title">Ce qu'un État démocratique y a perdu</div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Les libertés civiles fondamentales</div>
+              <div class="ben-item-body">L'ACLU (American Civil Liberties Union) a documenté l'érosion systématique des libertés constitutionnelles post-11/09 : <strong>4e amendement</strong> (protection contre les perquisitions abusives) vidé de sa substance par le PATRIOT Act ; <strong>habeas corpus</strong> suspendu pour les « combattants ennemis » ; montée du profilage racial et ethnique des communautés arabes et musulmanes. La confiance des citoyens envers leurs institutions a chuté durablement — de 75% en 2001 à moins de 20% en 2023 selon Gallup.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Le coût humain et financier : des milliers de milliards</div>
+              <div class="ben-item-body">Le <strong>Costs of War Project</strong> (Brown University) évalue le coût total des guerres post-11/09 à <strong>plus de 8 000 milliards de dollars</strong> (Afghanistan, Irak, Pakistan, Syrie, soins aux vétérans inclus). Le bilan humain : <strong>7 057 soldats américains tués</strong> en Afghanistan et en Irak, plus de 50 000 blessés graves, des centaines de milliers de vétérans souffrant de PTSD. Entre 480 000 et 500 000 civils irakiens et afghans morts en lien direct avec les conflits selon les estimations de l'ONU et de l'Université de Brown.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La crédibilité internationale et le soft power américain</div>
+              <div class="ben-item-body">Les révélations sur la torture à <strong>Abu Ghraib</strong> (2004), les <strong>« sites noirs »</strong> de la CIA en Europe, et la détention sans procès à <strong>Guantánamo</strong> ont durablement terni l'image des États-Unis dans le monde. Le rapport du Sénat sur la torture (Senate Intelligence Committee, 2014) a confirmé que les techniques d'interrogation étaient <strong>inefficaces</strong> et illégales. La confiance internationale envers les États-Unis a chuté de façon historique selon le Pew Research Center.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La déstabilisation régionale et la création de nouveaux ennemis</div>
+              <div class="ben-item-body">L'invasion de l'Irak, en déstabilisant un État qui contenait les mouvements jihadistes, a directement contribué à la naissance de <strong>Daesh / État islamique</strong> (ISIS) en 2013-2014. Des milliers de djihadistes formés et aguerris ont essaimé dans toute la région. L'Afghanistan est retombé sous contrôle taliban en août 2021, <strong>20 ans de présence militaire américaine n'ayant pas modifié structurellement la situation</strong> initiale. La menace terroriste globale a augmenté, non diminué, selon le Global Terrorism Index.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La cohésion sociale intérieure</div>
+              <div class="ben-item-body">La montée de l'<strong>islamophobie</strong> post-11/09 a profondément fragmenté la société américaine. Les crimes haineux contre les Américains musulmans ont augmenté de 1 600% dans la semaine suivant les attaques (FBI). La polarisation politique s'est intensifiée autour de la question sécuritaire. La culture de la peur permanente entretenue par le système d'alerte terroriste codifié (orange, rouge…) a durablement modifié le rapport des Américains à leur espace public et à leurs institutions.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ben-verdict">
+          <strong>Prémisse à soumettre au lecteur :</strong> Un État malveillant ayant tout orchestré aurait effectivement obtenu l'essentiel de ce qu'un empire en déclin cherche — contrôle des ressources, surveillance domestique légalisée, budget militaire doublé, hégémonie redéfinie. Un État démocratique victime aurait lui aussi exactement subi ce que des démocraties libérales perdent en situation de guerre : libertés, argent, réputation, cohésion. <strong>Les deux scénarios sont factuellement cohérents avec les conséquences observées.</strong> La prémisse ne prouve rien — elle pose la question : la distribution des gains et des pertes est-elle plus cohérente avec un accident ou avec un calcul ?
+        </div>
+      </div>
+
+      <!-- PANEL ISRAËL -->
+      <div class="ben-panel" id="panel-il">
+        <div class="ben-grid">
+          <div class="ben-col ben-col-gain">
+            <div class="ben-col-title">Ce qu'un État autoritaire y aurait gagné</div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La délégitimation des ennemis régionaux d'Israël</div>
+              <div class="ben-item-body">Le 11 septembre a radicalement reconfiguré la perception internationale du conflit israélo-palestinien : la résistance armée palestinienne, jusqu'alors soutenue par une large partie de l'opinion internationale, a pu être requalifiée sous l'étiquette <strong>« terrorisme »</strong> dans le contexte post-11/09. Le Hamas et le Hezbollah (financés par l'Iran) ont été inscrits sur les listes terroristes américaines et européennes. Cette évolution a réduit les pressions diplomatiques sur Israël concernant l'occupation des territoires palestiniens.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">L'élimination des ennemis régionaux par procuration américaine</div>
+              <div class="ben-item-body">Les néoconservateurs américains proches d'Israël (Wolfowitz, Feith, Perle, Kristol) avaient produit en 1996 le document <strong>« A Clean Break »</strong> — rédigé pour le Premier ministre Netanyahou — recommandant explicitement de renverser Saddam Hussein, d'affaiblir la Syrie, et de contenir l'Iran par la force. <strong>Ce programme a été intégralement exécuté par l'administration Bush après le 11 septembre</strong>, financé par le contribuable américain. L'Irak — principal adversaire arabe d'Israël avec un programme de missiles balistiques — a été détruit militairement. La Syrie a été déstabilisée. L'Iran est sous sanctions maximales.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Le renforcement de l'aide militaire et diplomatique américaine</div>
+              <div class="ben-item-body">L'aide militaire américaine à Israël, déjà substantielle, s'est renforcée dans le contexte post-11/09 : <strong>3,8 milliards de dollars annuels</strong> d'aide militaire garantis par le mémorandum d'entente de 2016, coopération en matière de renseignement intensifiée, soutien diplomatique renforcé au Conseil de Sécurité de l'ONU. La <strong>guerre contre le terrorisme</strong> a créé un cadre rhétorique dans lequel Israël présentait ses propres opérations militaires comme partie intégrante de ce combat global.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La normalisation de la surveillance de masse et des opérations préventives</div>
+              <div class="ben-item-body">Des entreprises israéliennes spécialisées dans la cybersécurité et la surveillance (NSO Group — logiciel Pegasus, Cellebrite, Verint, Check Point) ont bénéficié d'une demande mondiale explosive post-11/09. Le modèle israélien de <strong>sécurité préventive, de surveillance biométrique et de profilage</strong> est devenu une référence mondiale. Des contrats colossaux ont été signés avec des gouvernements du monde entier — y compris des régimes autoritaires.</div>
+            </div>
+          </div>
+
+          <div class="ben-col ben-col-loss">
+            <div class="ben-col-title">Ce qu'un État démocratique y a perdu ou risqué</div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">Une instabilité régionale accrue et un Iran renforcé</div>
+              <div class="ben-item-body">La destruction de l'Irak a <strong>éliminé le principal contrepoids sunnite à l'Iran</strong> dans la région. Téhéran a considérablement étendu son influence en Irak (gouvernement pro-iranien), au Liban (Hezbollah renforcé), en Syrie (présence des Gardiens de la Révolution), et au Yémen (Houthis). L'Iran a accéléré son programme nucléaire en partie pour se protéger contre une intervention américaine similaire à celle qui a visé l'Irak. De fait, la menace iranienne contre Israël s'est intensifiée dans la décennie post-11/09.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La montée de l'antisémitisme et des théories conspirationnistes</div>
+              <div class="ben-item-body">La circulation des théories sur une implication israélienne dans le 11 septembre — les « danseurs israéliens », le réseau des étudiants en art, la rumeur des 4 000 Juifs absents — a alimenté un <strong>antisémitisme global</strong> dont les Juifs de la diaspora ont été les premières victimes. L'ADL documente une augmentation significative des actes antisémites dans les années suivant les attaques, directement liée à la circulation de ces théories.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La pression internationale accrue sur les colonies</div>
+              <div class="ben-item-body">Paradoxalement, la visibilité mondiale accrue du conflit moyen-oriental post-11/09 a aussi renforcé les mouvements de <strong>boycott et de pression internationale</strong> sur la politique d'occupation israélienne (mouvement BDS, résolutions ONU). La conscience mondiale des conditions de vie à Gaza et en Cisjordanie a augmenté.</div>
+            </div>
+
+            <div class="ben-item">
+              <div class="ben-item-title">La fragilisation de la légitimité internationale d'Israël</div>
+              <div class="ben-item-body">Les révélations sur les activités du Mossad aux États-Unis (réseau des étudiants en art, affaire des cinq danseurs) ont compliqué les relations diplomatiques entre Tel Aviv et Washington pendant plusieurs années. Des hauts responsables américains ont exprimé en privé — selon des câbles diplomatiques Wikileaks — une irritation profonde face aux opérations de surveillance israéliennes sur le sol américain.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ben-verdict">
+          <strong>Prémisse à soumettre au lecteur :</strong> Le document « A Clean Break » (1996) et le rapport PNAC (1997) constituent les deux pièces les plus troublantes de ce dossier géopolitique — des programmes rédigés <em>avant</em> le 11 septembre qui ont été <em>exécutés après</em>. Que cela soit le résultat d'une opportunité saisie, d'une coïncidence historique, ou d'un calcul, est une question que chaque lecteur doit trancher à partir des preuves disponibles. <strong>La convergence entre ce qui était souhaité et ce qui s'est produit ne prouve pas la causalité — mais elle pose des questions légitimes.</strong>
+        </div>
+      </div>
+
+    </div><!-- /ben-panels -->
+  </div>
+</div>
+
+<div class="toc-section">
+  <div class="section-label">Sommaire</div>
+  <div class="toc-grid">
+    <a href="#acier" class="toc-item"><span class="toc-num">01</span> Destruction des preuves : l'acier exporté</a>
+    <a href="#wtc7" class="toc-item"><span class="toc-num">02</span> L'effondrement du WTC 7</a>
+    <a href="#pilotes" class="toc-item"><span class="toc-num">03</span> Les pilotes : manœuvres impossibles</a>
+    <a href="#renseignement" class="toc-item"><span class="toc-num">04</span> Alertes ignorées des services</a>
+    <a href="#tours" class="toc-item"><span class="toc-num">05</span> Effondrement des tours jumelles</a>
+    <a href="#amiante" class="toc-item"><span class="toc-num">06</span> L'amiante &amp; le mensonge EPA</a>
+    <a href="#financement" class="toc-item"><span class="toc-num">07</span> Financement &amp; put options</a>
+    <a href="#absences" class="toc-item"><span class="toc-num">08</span> Les absences miraculeuses</a>
+    <a href="#israeliens" class="toc-item"><span class="toc-num">09</span> Les ressortissants israéliens</a>
+    <a href="#pentagon" class="toc-item"><span class="toc-num">10</span> L'impact au Pentagone</a>
+    <a href="#vol93" class="toc-item"><span class="toc-num">11</span> Le vol 93 en Pennsylvanie</a>
+    <a href="#ecole" class="toc-item"><span class="toc-num">12</span> L'école Booker &amp; « Kite Hit Steel »</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 01 · ACIER EXPORTÉ -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="acier">
+  <div class="category-header">
+    <div class="cat-number">01</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Destruction des preuves :<br>l'acier exporté à l'étranger</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      300 000 tonnes de débris fondues avant toute expertise forensique
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Dès les semaines suivant les attaques, la quasi-totalité des débris d'acier structurel des tours — environ 300 000 tonnes — ont été évacuées et exportées à vitesse accélérée vers des aciéries en Chine, Inde, Corée du Sud, Malaisie et Japon pour y être fondues. Plus de 50 000 tonnes sont parties vers la Baosteel Corporation en Chine, et environ 70 000 tonnes vers l'Inde. Les prix obtenus — autour de 120 dollars la tonne, soit bien en dessous du marché — suggèrent une priorité donnée à la rapidité sur la rentabilité.</p>
+        <p>Ce qui rend l'argument particulièrement fort : il est partiellement corroboré par des sources officielles elles-mêmes. Le Dr Abolhassan Astaneh-Asl, professeur d'ingénierie civile à l'Université de Californie à Berkeley et mandaté pour l'enquête sur la structure des tours, a témoigné devant le Comité Science de la Chambre des Représentants le 6 mars 2002 :</p>
+        <p><em>« Port Authority a envoyé tout l'acier dont nous avions besoin pour étudier… en Chine pour recyclage. Pour quoi faire ? Pour 50 centimes la livre. C'est rien ! Et toutes les preuves en acier sont parties dans un pot de fusion. »</em></p>
+        <p>Des pièces critiques manquaient avant même que l'équipe d'enquête de la FEMA soit déployée. Le rapport FEMA lui-même note : <em>« The collection and storage of steel members has not been as comprehensive as the WTC investigation team had hoped. »</em> Cinq des ingénieurs mandatés pour enquêter ont signé une lettre en octobre 2001 déplorant l'absence d'accès aux preuves.</p>
+        <p>En termes criminalistiques, la destruction d'une scène de crime de cette ampleur est sans précédent. Après les incendies d'immeubles au MGM Grand (1980) ou à l'One Meridian Plaza (1991), les structures sont restées intactes des mois pour permettre des investigations complètes. Une règle du NFPA (National Fire Protection Association) stipule qu'aucune scène d'incendie ne devrait être perturbée avant enquête complète. Cette règle a été massivement violée.</p>
+        <p>La rapidité du déblaiement a aussi surpris les géologues : les sismologues de la Lamont-Doherty Earth Observatory avaient enregistré des signaux sismiques le jour des attaques dont l'interprétation nécessitait un accès aux fondations — accès rendu impossible par la destruction du site.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Les autorités new-yorkaises et fédérales ont justifié la rapidité du déblaiement par plusieurs impératifs simultanés : rouvrir Lower Manhattan et la Bourse de New York le plus vite possible pour des raisons économiques et symboliques, continuer les opérations de recherche et de récupération de corps (qui ont duré jusqu'en mai 2002), et dégager un site en plein centre d'une métropole de 8 millions d'habitants. Les grues et camions travaillaient 24h/24, 7j/7.</p>
+        <p>La ville de New York a défendu le fait que l'acier n'était pas considéré comme une preuve physique haute valeur, car les causes de l'effondrement semblaient évidentes : deux avions de ligne avaient percuté les tours en direct à la télévision mondiale. Un nettoyage forensique complet de 300 000 tonnes d'acier dans un quartier actif semblait disproportionné.</p>
+        <p>Concernant la conservation des preuves : le NIST affirme avoir étudié des échantillons conservés — environ 236 pièces d'acier stockées au Hangar 17 de l'aéroport JFK (sous contrôle du FBI jusqu'en 2009-2010), ainsi que des milliers de fragments de moindre dimension. Ces pièces ont ensuite été redistribuées à des mémoriaux dans les 50 États américains, au Canada et dans d'autres pays.</p>
+        <p>Sur le plan légal et technique : le rapport NIST de 2005 (NCSTAR 1) conclut ses analyses sur la base des échantillons disponibles et de modélisations numériques. Le rapport admet cependant que <em>« the steel from the upper floors where the fires burned was gone »</em> — les pièces les plus critiques pour l'enquête sur la résistance thermique avaient effectivement disparu.</p>
+        <p>Plusieurs ingénieurs indépendants, y compris des critiques du NIST, ont noté que cette destruction précoce constitue un problème méthodologique réel — même s'ils ne l'interprètent pas nécessairement comme une preuve de complicité, mais plutôt comme une erreur de procédure grave dans un contexte de gestion de crise chaotique.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 02 · WTC 7 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="wtc7">
+  <div class="category-header">
+    <div class="cat-number">02</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">L'effondrement du WTC 7</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Un bâtiment non touché par un avion s'effondre symétriquement à 17h20
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Le World Trade Center 7 était un gratte-ciel de 47 étages (186 mètres), situé à environ 100 mètres au nord des tours jumelles. Il n'a été touché par aucun avion. À 17h20 le soir du 11 septembre 2001, il s'est effondré en moins de 7 secondes, verticalement, symétriquement, en commençant par le penthouse avant que la façade entière ne s'effondre d'un seul bloc.</p>
+        <p><strong>L'argument central :</strong> dans toute l'histoire de la construction moderne, aucun gratte-ciel n'a jamais été détruit par le seul fait d'un incendie. Avant le 11 septembre 2001, aucun — pas un seul — bâtiment en acier de grande hauteur n'avait subi un effondrement total par le feu. Le WTC 7 est, selon les conspirationnistes, le premier et le seul dans l'histoire. Cette exception statistique ne peut selon eux s'expliquer que par une démolition contrôlée.</p>
+        <p><strong>L'annonce prématurée de la BBC :</strong> À 21h54 GMT (16h54 heure de New York, soit 26 minutes avant l'effondrement réel à 17h20), la journaliste Jane Standley de la BBC annonce en direct que le WTC 7 s'est effondré — alors qu'on peut voir le bâtiment intact derrière elle sur le plateau. CNN a également mentionné l'effondrement avant qu'il ne se produise. Pour les conspirationnistes, cette information préalable prouve que l'effondrement était prévu et planifié.</p>
+        <p><strong>Le bâtiment et ses occupants :</strong> Le WTC 7 abritait des bureaux particulièrement sensibles — la CIA (un des plus grands postes en dehors de Langley), le Secret Service, la SEC (Securities and Exchange Commission, dont les dossiers concernant des affaires en cours ont été détruits — notamment des enquêtes sur Enron et WorldCom), l'IRS, le Department of Defense, le Bureau of Alcohol Tobacco and Firearms, et le Giuliani OEM (Office of Emergency Management) que le maire avait fait construire comme centre de commandement anti-terroriste — une ironie soulignée par les conspirationnistes.</p>
+        <p><strong>L'étude UAF 2020 :</strong> Le Dr Leroy Hulsey, ingénieur en structures à l'Université d'Alaska Fairbanks, a dirigé une étude de 4 ans (2016-2020) utilisant des modèles d'éléments finis. Sa conclusion : l'effondrement simultané de toutes les colonnes porteuses est la seule explication physiquement cohérente avec les observations vidéo. Il écrit que la poutre 79 seule ne peut pas avoir déclenché un effondrement de cette nature. Son rapport suggère donc une démolition contrôlée.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Le NIST a publié en 2008 un rapport de 700 pages spécifiquement dédié au WTC 7 (NCSTAR 1A). Sa conclusion : des incendies non maîtrisés pendant plus de 7 heures — alimentés par des générateurs diesel (environ 45 000 litres de fuel diesel dans le bâtiment) et les mobiliers — ont provoqué une dilatation thermique progressive qui a fait glisser une poutre (la poutre 79) hors de son connecteur au 13e étage. Ce glissement a déclenché l'effondrement d'une colonne porteuse (colonne 79), qui a entraîné en cascade l'effondrement de toutes les autres colonnes internes, créant un effondrement qui, vu de l'extérieur, semblait simultané.</p>
+        <p><strong>Sur l'annonce BBC :</strong> La BBC a publié en 2007 une explication détaillée. Ce jour-là, des agences de presse et des sources sur le terrain signalaient que le WTC 7 était en feu et menaçait de s'effondrer depuis des heures — les pompiers avaient établi un large périmètre d'évacuation dès 14h30. Dans la confusion informationnelle de la journée, une dépêche prématurée a circulé et a été diffusée par erreur. Le satellite de liaison a ensuite subi une coupure de 17 minutes, effaçant le signal juste avant l'effondrement réel.</p>
+        <p><strong>Sur l'absence de précédent :</strong> Le NIST répond que le WTC 7 n'est pas un bâtiment ordinaire : il abritait des réservoirs de diesel, ses systèmes sprinklers étaient alimentés par des canalisations endommagées par les débris des tours (pression insuffisante), et les pompiers avaient abandonné l'immeuble pour se concentrer sur les secours ailleurs. La combinaison de ces facteurs est unique et n'invalide pas les lois physiques.</p>
+        <p><strong>Sur l'étude Hulsey :</strong> Plusieurs ingénieurs structuraux indépendants ont critiqué ses hypothèses de départ (feu modélisé de façon insuffisante, hypothèse que l'effondrement était rigoureusement simultané, alors que des analyses vidéo montrent une progression). Le rapport NIST a maintenu ses conclusions. Irfanoglu et al. (Purdue University) ont publié une critique formelle pointant des lacunes méthodologiques.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Larry Silverstein : « maybe the smartest thing to do is pull it »
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Dans le documentaire PBS <em>America Rebuilds</em> (2002), Larry Silverstein déclare à propos du WTC 7 : <em>« I remember getting a call from the, uh, fire department commander, telling me that they were not sure they were gonna be able to contain the fire, and I said, you know, we've had such terrible loss of life, maybe the smartest thing to do is pull it. And they made that decision to pull and then we watched the building collapse. »</em></p>
+        <p>Dans le jargon professionnel de la démolition contrôlée, « pull it » ou « pull the building » désigne précisément l'acte de faire s'effondrer un bâtiment par charges explosives. La phrase de Silverstein contient également le pronom « they » qui, grammaticalement, semble désigner les équipes de démolition plutôt que les pompiers. Les conspirationnistes y voient un aveu glissé involontairement devant la caméra.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>L'équipe de communication de Silverstein Properties a précisé dès 2006 que « pull it » faisait référence au fait de « retirer » (pull out) les équipes de pompiers du bâtiment — ce que le Fire Department de New York a effectivement décidé de faire en milieu d'après-midi, jugeant l'édifice irrécupérable et trop dangereux. Le « they » renvoie aux pompiers, pas à des équipes de démolition.</p>
+        <p>L'argument pratique le plus fort contre cette interprétation : une démolition contrôlée d'un gratte-ciel de 47 étages nécessite plusieurs semaines de préparation — perçage des murs, installation de charges sur les colonnes porteuses à chaque étage clé, câblage électrique complexe, tests de continuité. Cette opération implique des dizaines d'ingénieurs et d'ouvriers qui auraient travaillé dans un immeuble en activité pendant des semaines. Aucun témoignage, aucune facture, aucun salarié n'a jamais confirmé une telle opération.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 03 · PILOTES -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="pilotes">
+  <div class="category-header">
+    <div class="cat-number">03</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Les pilotes :<br>des manœuvres jugées impossibles</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Pilots for 9/11 Truth : le syndicat de pilotes et les données FDR contestées
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p><strong>L'organisation :</strong> <em>Pilots for 9/11 Truth</em> (P4T) est une association fondée en 2006 par Rob Balsamo, pilote de ligne commercial. Elle regroupe des pilotes professionnels, des instructeurs de vol, des contrôleurs aériens et des ingénieurs en aérospatiale qui ont analysé les données officielles et concluent à des impossibilités physiques dans le récit officiel.</p>
+        <p><strong>Le cas d'Hani Hanjour (vol AA77, Pentagone) :</strong> Hanjour est le pirate de l'air présentant le profil le plus problématique. Ses formateurs à la Sawyer Aviation School (Phoenix, Arizona) avaient signalé en 2001 qu'il était dangereux en vol et incapable de piloter un monomoteur basique. Deux écoles de pilotage avaient refusé de lui louer un avion. Son instructeur Marcel Bernard (Maryland) avait décrit ses capacités comme insuffisantes pour piloter seul.</p>
+        <p>Or la manœuvre attribuée à Hanjour pour frapper le Pentagone est d'une extrême complexité : depuis une altitude de 7 000 pieds (~2 100m) et une vitesse de plus de 850 km/h, il aurait effectué une spirale descendante de 270° (virage à plus de 180°), maintenu un taux de descente de plus de 3 000 pieds par minute, puis percuté le bâtiment à rase-mottes avec une précision de quelques mètres. Des pilotes militaires chevronnés interrogés par P4T affirment qu'ils ne seraient pas sûrs de réussir cette manœuvre.</p>
+        <p><strong>Les données FDR contestées :</strong> P4T a obtenu via FOIA les enregistreurs de vol (Flight Data Recorder) des quatre appareils et a publié ses analyses. Pour le vol AA77, ils affirment que l'altitude indiquée par le FDR au moment de l'impact est de 273 pieds (~83m) au-dessus du niveau du sol — donc l'avion aurait survolé le Pentagone sans le toucher. Pour le vol AA11, l'heure d'activation du transpondeur ACARS diffère de plusieurs minutes du récit officiel.</p>
+        <p><strong>Autres déclarations notables :</strong> Le Navy Top Gun pilot Ralph Kolstad : <em>« Les manœuvres de vol attribuées aux pirates de l'air dépassent mes propres capacités après 27 ans de vol sur chasseurs et lignes commerciales. »</em> Le capitaine Russ Wittenberg (30 ans de vol commercial, ex-US Air Force) : <em>« Il est physiquement impossible que des avions aient volé à ces vitesses à cette altitude. »</em> (Ces affirmations concernent principalement les vitesses des appareils au niveau du sol, qui auraient pu dépasser leur <em>VMO/MMO</em>, vitesse opérationnelle maximale.)</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Sur les capacités d'Hanjour :</strong> Les experts en aviation indépendants rappellent qu'il y a une différence fondamentale entre piloter un avion en solo avec précision et diriger un avion vers une cible. Pour percuter le Pentagone, Hanjour n'avait pas besoin d'effectuer un atterrissage de précision — il devait seulement maintenir une trajectoire générale vers un bâtiment de 280 mètres de large. Les systèmes d'aide au pilotage (pilote automatique, Flight Management System) des Boeing 757/767 peuvent grandement faciliter des manœuvres complexes même pour un pilote de niveau moyen.</p>
+        <p>Patrick Smith, pilote de ligne et auteur de <em>Cockpit Confidential</em>, souligne que la spirale de 270° d'Hanjour, bien que spectaculaire visuellement, ne nécessite pas de talent de pilote exceptionnel — c'est une courbe longue et progressive, pas une manœuvre de combat rapide. Les simulateurs de vol ont confirmé que la manœuvre est reproductible par des pilotes de niveau intermédiaire.</p>
+        <p><strong>Sur les données FDR :</strong> Le NTSB a confirmé l'authenticité des FDR. L'erreur d'altitude signalée par P4T pour le vol AA77 s'explique par un décalage de calibration barométrique — le FDR enregistre l'altitude barométrique, pas l'altitude par rapport au sol, et le réglage QNH local peut créer un décalage apparent de plusieurs dizaines de mètres. Des analystes indépendants, dont John Farmer et Chris Gard, ont publié des réfutations techniques détaillées des conclusions de P4T.</p>
+        <p><strong>Sur les vitesses extrêmes :</strong> Les appareils volaient effectivement près de leur VMO. Cependant, les VMO sont des limites opérationnelles de sécurité pour les vols commerciaux, non des limites physiques absolues de l'appareil. Un avion dépassant sa VMO peut continuer à voler (mais s'expose à des contraintes structurelles). La Commission 9/11 note explicitement que les pirates avaient désactivé les systèmes de sécurité et accéléré au maximum en descente.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 04 · RENSEIGNEMENT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="renseignement">
+  <div class="category-header">
+    <div class="cat-number">04</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Alertes ignorées des services<br>de renseignement</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Le PDB du 6 août 2001 et la multiplication des avertissements ignorés
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p><strong>Le PDB du 6 août 2001 :</strong> Le mémo de la CIA adressé personnellement au Président Bush et titré <em>« Bin Laden Determined to Strike in US »</em> a été rendu public en 2004 après une longue bataille judiciaire. Il mentionne explicitement des projets d'attaques sur le sol américain, des membres d'Al-Qaïda surveillés aux États-Unis, et des activités de surveillance de bâtiments fédéraux à New York par des associés de Ben Laden. Bush a déclaré lors de sa déposition devant la Commission 9/11 : <em>« Ce mémo ne m'a pas alerté sur des plans d'attaque imminente. »</em> Pour les conspirationnistes, cette dénégation est difficile à croire à la lecture du document.</p>
+        <p><strong>L'affaire Moussaoui :</strong> Zacarias Moussaoui, le « 20e pirate de l'air », avait été arrêté le 16 août 2001 à Minneapolis pour visa expiré. L'agent du FBI Coleen Rowley a rédigé en mai 2002 un mémo explosif au directeur Mueller, révélant que sa demande de mandat de perquisition de l'ordinateur de Moussaoui — qui aurait peut-être révélé les plans des attaques — avait été bloquée par le quartier général du FBI. Elle sera désignée <em>Person of the Year</em> par Time Magazine en 2002 pour avoir dénoncé ces dysfonctionnements.</p>
+        <p><strong>Le mémo de Phoenix :</strong> Le 10 juillet 2001, l'agent du FBI Kenneth Williams (bureau de Phoenix) envoyait un mémo au QG du FBI alertant sur le fait qu'un nombre inhabituellement élevé d'hommes du Moyen-Orient prenaient des cours de pilotage dans les écoles d'aviation de l'Arizona. Il recommandait une enquête nationale sur ce phénomène. Le mémo a été ignoré.</p>
+        <p><strong>La CIA et les pirates de l'air :</strong> La CIA avait identifié dès janvier 2000 deux futurs pirates de l'air, Nawaf al-Hazmi et Khalid al-Mihdhar, lors d'une réunion terroriste à Kuala Lumpur. Elle les a suivis jusqu'à Los Angeles où ils vivaient ouvertement. Elle n'a pas informé le FBI pendant 18 mois — les privant de la possibilité de surveiller ces individus sur le territoire américain. Cette information a été dissimulée à la Commission 9/11 dans un premier temps.</p>
+        <p><strong>Les alertes étrangères :</strong> Au moins neuf pays auraient transmis des avertissements spécifiques dans les semaines précédant le 11 septembre : Jordanie (par liaison CIA, juillet 2001, mentionnant une attaque imminente avec des avions), Égypte (avertissement qu'Al-Qaïda planifiait d'utiliser des avions), Allemagne (août 2001, via le BND), Russie (FSB, Ben Laden planifie une attaque avec 25 pilotes suicidaires), Maroc, Israël, Argentine, France et Grande-Bretagne. L'accumulation de ces avertissements convergents rend difficile l'explication par la seule incompétence.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>La conclusion de la Commission 9/11 :</strong> Le rapport de 568 pages conclut à un « failure of imagination » — les agences n'imaginaient pas qu'Al-Qaïda utiliserait des avions comme missiles suicides à l'intérieur des États-Unis. Les alertes étaient vagues et générales (« Ben Laden vise des cibles américaines ») sans informations opérationnelles précises (lieu, date, méthode spécifique). Des milliers d'alertes terroristes générales parviennent aux services américains chaque année — la difficulté est de distinguer le signal vrai dans le bruit.</p>
+        <p><strong>Le cloisonnement institutionnel :</strong> Le « Mur » (the Wall) était une politique du Département de Justice américain — établie sous l'Attorney General Janet Reno en 1995 — qui interdisait le partage d'informations entre les enquêtes criminelles (FBI) et les renseignements (CIA). Ce cloisonnement, destiné à protéger les droits constitutionnels des citoyens américains, a créé des angles morts catastrophiques. Il a été démantelé par le Patriot Act après le 11 septembre.</p>
+        <p><strong>La réforme qui a suivi :</strong> La Commission 9/11 a formulé 41 recommandations. La majorité ont été mises en œuvre, notamment la création du Director of National Intelligence (2004), du National Counterterrorism Center, et la refonte des procédures de partage d'informations entre agences. Ces réformes constituent une reconnaissance implicite que les défaillances étaient réelles — mais la distinction entre incompétence et complicité reste cruciale.</p>
+        <p><strong>Les 28 pages saoudiennes :</strong> Déclassifiées en juillet 2016, elles révèlent des contacts entre des officiels saoudiens et les pirates de l'air al-Hazmi et al-Mihdhar via un intermédiaire, Omar al-Bayoumi (suspecté d'être un agent du renseignement saoudien). Des poursuites civiles des familles de victimes contre l'Arabie Saoudite sont en cours devant les tribunaux fédéraux américains (affaire In re: Terrorist Attacks on September 11, 2001).</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 05 · TOURS -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="tours">
+  <div class="category-header">
+    <div class="cat-number">05</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Effondrement des tours jumelles</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      La vitesse d'effondrement proche de la chute libre
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>La Tour Sud (WTC2) s'est effondrée en environ 9 secondes, la Tour Nord (WTC1) en environ 11 secondes. Un objet en chute libre depuis 417 mètres (hauteur des tours) mettrait environ 9,2 secondes dans le vide absolu. Les conspirationnistes en déduisent que les tours se sont effondrées à la vitesse de la chute libre, ce qui est physiquement impossible dans un effondrement naturel — chaque étage devrait offrir une résistance qui ralentirait la progression.</p>
+        <p>L'analyste indépendant David Chandler a publié des analyses vidéo frame-by-frame montrant que la progression de l'effondrement du WTC1 atteint pendant plusieurs secondes une accélération supérieure à celle que permettrait la résistance des étages inférieurs. Il a soumis ces données au NIST, qui les a intégrées dans sa réponse finale.</p>
+        <p>AE911Truth (plus de 3 500 architectes et ingénieurs professionnels signataires) affirme que l'énergie potentielle gravitationnelle de la masse supérieure ne peut physiquement pas avoir pulvérisé les 80 étages inférieurs intacts en 10 secondes. Une résistance normale aurait produit un effondrement progressif et asymétrique, non une destruction verticale symétrique.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Le NIST et des physiciens indépendants (Bažant, Verdure, etc.) répondent que la logique de l'argument est erronée. Le modèle de l'effondrement en cascade dit « pancake » ou « progressive collapse » ne prévoit pas que chaque étage inférieur doive arrêter la progression — au contraire, une fois que la masse en chute atteint une certaine vélocité, l'énergie cinétique accumulée dépasse largement la résistance de chaque étage successif.</p>
+        <p>Le physicien Zdeněk Bažant et ses collègues de Northwestern University ont publié plusieurs articles dans le <em>Journal of Engineering Mechanics</em> démontrant que le rapport masse/résistance des tours du WTC était tel qu'une fois l'effondrement initié, il ne pouvait plus être arrêté. L'accélération observée est cohérente avec leurs modèles.</p>
+        <p>Le NIST a répondu à David Chandler en précisant que ses mesures portaient sur le déplacement externe visible de la façade — qui effectivement accélère — mais que cela ne reflète pas nécessairement le processus interne où les colonnes porteuses cèdent progressivement. La façade, une fois décollée de la structure interne, tombe effectivement en chute quasi libre.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      La nanothermite dans les débris (étude Harrit, 2009)
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>En 2009, Niels Harrit (professeur de chimie à l'Université de Copenhague, spécialiste de nanochimie), Steven Jones (ex-professeur de physique à Brigham Young University, radié suite à ses travaux sur le 11 septembre) et cinq co-auteurs ont publié dans <em>The Open Chemical Physics Journal</em> une étude intitulée <em>« Active Thermitic Material Discovered in Dust from the 9/11 World Trade Center Catastrophe »</em>.</p>
+        <p>Leur analyse porte sur quatre échantillons de poussière collectés par des témoins dans les heures et jours suivant les effondrements. Ils affirment avoir identifié des microsphères d'aluminium et d'oxyde de fer (Fe2O3) — les composants de base de la thermite — ainsi que des particules de composition identique à la nanothermite commerciale (Super-Thermite), un matériau incendiaire extrêmement puissant utilisé dans des applications militaires. La nanothermite est un accélérateur d'incendie/explosif qui peut être appliqué en couche mince sur des surfaces, la rendant presque indétectable avant utilisation.</p>
+        <p>Steven Jones, co-auteur, souligne également la présence de « sphères métalliques » dans la poussière du WTC — identiques à celles produites par la combustion de thermite — et compatibles avec l'observation de « métal fondu » signalée par des pompiers dans les sous-sols des tours plusieurs semaines après les attaques.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Problèmes méthodologiques :</strong> Plusieurs chimistes indépendants ont critiqué l'étude Harrit. Le principal problème est la chaîne de custody des échantillons : ils ont été collectés par des particuliers dans des circonstances non contrôlées, stockés dans des contenants dont on ne connaît pas la composition, et fournis aux auteurs sans vérification d'absence de contamination. Une scène contaminant par des milliers de tonnes d'acier en fusion, de ciment brûlé et de peintures diverses rend l'identification d'une trace exogène extrêmement difficile.</p>
+        <p>Le chimiste Frank Greening (retraité de l'industrie nucléaire) a publié une réponse technique détaillée montrant que les particules décrites par Harrit sont morphologiquement et chimiquement identiques aux résidus de peinture anti-corrosion utilisée massivement dans les tours (peinture à base d'époxyde d'aluminium). Ces peintures se retrouvent dans tout bâtiment en acier de grande hauteur.</p>
+        <p><strong>Le journal de publication :</strong> <em>The Open Chemical Physics Journal</em> est une revue à accès ouvert dont le rédacteur en chef de l'époque, Marie-Paule Pileni, a démissionné après la publication de l'article de Harrit en affirmant publiquement que l'article n'avait pas suivi une vraie procédure de peer review et qu'elle n'avait pas été consultée. Ce fait est souvent mentionné par les critiques comme indicateur d'un problème de validation scientifique.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Les témoignages d'explosions et le métal en fusion dans les sous-sols
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Plusieurs catégories de témoignages convergent vers la même conclusion — des explosions distinctes des impacts des avions :</p>
+        <ul>
+          <li><strong>Pompiers :</strong> Les bandes audio FDNY Oral History (obtenues via FOIA en 2005 après une longue bataille judiciaire par le NY Times) contiennent des dizaines de témoignages de pompiers décrivant des explosions successives distinctes, parfois dans les sous-sols, avant ou pendant les effondrements. Le capitaine Karin Deshore : <em>« Somewhere around the middle of the World Trade Center, there was this orange and red flash coming out. »</em></li>
+          <li><strong>William Rodriguez :</strong> Dernier survivant sorti de l'escalier nord du WTC1, mécanicien de maintenance qui travaillait dans les tours depuis 20 ans, Rodriguez décrit avoir entendu et ressenti une forte explosion dans les sous-sols B2 ou B3 quelques secondes AVANT l'impact de l'avion au niveau 90-95. Son témoignage a été corroboré par d'autres employés présents au sous-sol.</li>
+          <li><strong>Métal en fusion :</strong> Des pompiers, des ouvriers du déblaiement et des scientifiques ont décrit des coulées de métal fondu dans les sous-sols des tours pendant plusieurs semaines après les attaques. La FEMA a photographié des poutres d'acier dont l'extrémité était « évaporée » — une température qui dépasse de très loin celle d'un incendie au kérosène. Les températures élevées persistantes sous les décombres ont été confirmées par des images satellites de la NASA (AVIRIS).</li>
+        </ul>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Les bruits d'explosion :</strong> Le NIST et les experts acousticiens expliquent que de nombreuses sources non criminelles peuvent produire des sons d'explosion dans un tel environnement : transformateurs électriques haute tension qui sautent en surchauffe, réservoirs de pression pneumatique des ascenseurs (les tours avaient 99 ascenseurs), conduites de gaz, mais surtout le fracas structurel de planchers qui cèdent en cascade — chaque étage qui cède sur ses voisins produit un « boom » audible.</p>
+        <p><strong>William Rodriguez :</strong> Les enquêteurs suggèrent que l'explosion ressentie au sous-sol pourrait s'expliquer par la boule de feu de kérosène qui a descendu les gaines d'ascenseur (les portes des ascenseurs ont explosé plusieurs étages plus bas que l'impact). Cette explication est controversée, certains ingénieurs estimant que la pression de l'explosion n'aurait pas pu descendre aussi bas.</p>
+        <p><strong>Le métal fondu :</strong> Les températures extrêmes sous les décombres s'expliquent par des feux souterrains alimentés par des matériaux de bureau, des câbles électriques et des carburants divers, attisés par des apports d'oxygène limités (feux couvants à haute température). Ce phénomène — dit « underground smoldering fire » — est documenté dans d'autres catastrophes. Les poutres « évaporées » ont été attribuées par la FEMA à une réaction de sulfuration (sulfidation attack) — un phénomène chimique documenté qui dégrade l'acier à des températures d'incendie normales.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 06 · AMIANTE -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="amiante">
+  <div class="category-header">
+    <div class="cat-number">06</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">L'amiante &amp; le mensonge de l'EPA</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Les tours WTC : un passif amiante colossal et une démolition financièrement avantageuse
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>La construction des tours jumelles (1966-1973) avait largement utilisé l'amiante comme isolant thermique et ignifuge, notamment dans les cloisons coupe-feu et autour des poutres métalliques. La Tour Nord (WTC1) en contenait dans les 40 premiers étages — environ 400 tonnes dans les colonnes d'acier seules. La Tour Sud (WTC2) moins, car une réglementation avait été adoptée en cours de construction en 1971. Le WTC1 était le plus grand immeuble contaminé à l'amiante de l'État de New York.</p>
+        <p>Dans les années 1990, la Port Authority of New York avait évalué le coût d'un désamiantage complet des tours à entre 1 et 3 milliards de dollars. La réglementation de la ville de New York (Local Law 76) imposait un désamiantage intégral avant toute démolition. Par ailleurs, démolir deux tours de 110 étages en plein Manhattan est une opération logistiquement quasi impossible sans perturber massivement tout le quartier financier pendant des années.</p>
+        <p>La destruction a donc réglé simultanément : le problème de l'amiante (dispersée en grande partie dans l'atmosphère), les contraintes réglementaires de démolition, et le problème de la rentabilité déclinante de deux tours vieillissantes des années 1970 — le tout financé par une assurance souscrite 6 semaines avant les attaques.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>La présence d'amiante est un fait bien établi et non contesté. Cependant, plusieurs contre-arguments s'appliquent. D'abord, la démolition des tours a libéré d'immenses quantités de fibres d'amiante dans l'air de Manhattan, exposant des centaines de milliers de résidents, de travailleurs et de secouristes à un risque sanitaire majeur — une conséquence qu'aucun planificateur rationnel n'aurait voulue si son but était discret. Le programme WTC Health Program du CDC suit aujourd'hui plus de 70 000 personnes exposées.</p>
+        <p>Ensuite, le coût du désamiantage — aussi élevé soit-il — ne justifie pas économiquement la mise en scène d'attaques terroristes impliquant des milliers de morts, des guerres en Afghanistan et en Irak coûtant des milliers de milliards de dollars, et une décennie de surveillance massive de la population américaine. Le rapport coût/bénéfice d'un tel scénario est invraisemblable.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      L'EPA a menti sur la qualité de l'air — fait officiellement reconnu par l'inspecteur général
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Dès le 13 septembre 2001, l'administratrice de l'EPA Christine Whitman déclarait : <em>« I am glad to reassure the people of New York and Washington, D.C. that their air is safe to breathe. »</em> Cette déclaration, répétée à plusieurs reprises dans les semaines suivantes, a justifié le retour au travail sans équipements de protection des milliers de pompiers, policiers et bénévoles du « pile » de Ground Zero.</p>
+        <p>En août 2003, l'Inspecteur Général de l'EPA, Nikki Tinsley, publiait le rapport 2003-P-00012 concluant sans ambiguïté que : <em>« The White House Council on Environmental Quality influenced EPA's early press releases […] to add reassuring statements and delete cautionary ones. »</em> En clair : la Maison-Blanche avait modifié les communiqués de l'EPA pour les rendre plus rassurants qu'ils ne l'auraient été sur la base seule des données scientifiques.</p>
+        <p>Les conséquences sanitaires ont été catastrophiques. Aujourd'hui, plus de 70 000 personnes sont suivies dans le cadre du WTC Health Program. On dénombre plus de 2 000 décès liés aux maladies consécutives à l'exposition aux poussières du WTC — un nombre qui dépasse les 2 977 victimes directes des attaques elles-mêmes. Le comédien Jon Stewart a joué un rôle crucial dans le passage du James Zadroga Act en 2010 (renforcé en 2015) en témoignant devant le Congrès.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Ce scandale est réel, documenté et officiellement reconnu — il ne s'agit pas d'une théorie. La manipulation des communiqués de l'EPA est attestée par le rapport de l'Inspecteur Général. Elle résulte de pressions politiques à court terme : rouvrir Wall Street rapidement (la Bourse avait rouvert le 17 septembre), éviter une panique généralisée, montrer que l'Amérique fonctionnait normalement. Ces considérations politiques ont prévalu sur la prudence sanitaire.</p>
+        <p>Ce fait est qualitativement différent de la thèse de l'inside job : il prouve que le gouvernement américain peut mentir à ses citoyens et sacrifier leur santé pour des raisons politiques. Cependant, la Commission 9/11, le rapport de l'inspecteur général et tous les enquêteurs le présentent comme une erreur — grave et impardonnable — distincte de la question de l'organisation des attaques.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 07 · FINANCEMENT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="financement">
+  <div class="category-header">
+    <div class="cat-number">07</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Financement &amp; put options</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Put options inhabituels sur American Airlines et United Airlines avant les attaques
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Dans les jours précédant le 11 septembre 2001, les marchés d'options ont enregistré des volumes inhabituellement élevés de contrats <em>put</em> (qui permettent de parier sur la baisse d'une action) sur plusieurs sociétés directement impliquées dans les attaques :</p>
+        <ul>
+          <li><strong>American Airlines (AA) :</strong> Le 6 septembre 2001, le volume de puts sur AA a été 6 fois supérieur à la moyenne habituelle. Au total, 4 744 contrats put ont été achetés (contre 396 calls).</li>
+          <li><strong>United Airlines (UAL) :</strong> Le 6 septembre également, 4 516 puts achetés (contre 396 calls). Le ratio puts/calls était de plus de 12 pour 1, contre une moyenne historique de 2 pour 1.</li>
+          <li><strong>Morgan Stanley Dean Witter :</strong> Major tenant du WTC (22 étages), avec un volume de puts 12 fois supérieur à la normale les jours précédents. Merrill Lynch, autre locataire du WTC, a enregistré des volumes similaires.</li>
+          <li><strong>Boeing :</strong> Fabricant des avions impliqués, avec des volumes anormaux de puts.</li>
+        </ul>
+        <p>L'économiste Allen Poteshman (University of Illinois) a publié en 2006 dans le <em>Journal of Business</em> la première analyse académique rigoureuse de ces transactions. Sa conclusion : <em>« The trading in American airline puts before September 11 is consistent with investors having had foreknowledge of the attacks. »</em> Son étude est la plus sérieuse sur le sujet et a été publiée dans une revue académique avec peer review.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>La SEC, le FBI et la Commission 9/11 ont enquêté en détail sur ces transactions. La Commission 9/11 (rapport final, chapitre 5, note 130) conclut : <em>« Exhaustive investigations by the SEC, FBI and other agencies have uncovered no evidence that anyone with advance knowledge of the attacks profited through securities transactions. »</em></p>
+        <p>Les explications données : les puts sur AA et UAL ont été placés par un seul gestionnaire de fonds (non nommé) qui avait shorté les deux compagnies dans le cadre d'une stratégie sectorielle après la publication de mauvais résultats. Le secteur aérien était en grave difficulté depuis plusieurs mois (les attentats du 11 septembre ont précipité la faillite de plusieurs compagnies déjà fragilisées). Les puts n'ont d'ailleurs pas tous été « exercés » après les attaques — certains sont restés non collectés.</p>
+        <p>Il est important de noter que Poteshman lui-même, dans son article, est prudent : il note que ses résultats sont <em>« consistent with »</em> (compatibles avec) une information préalable, sans pouvoir le prouver formellement — la corrélation ne prouvant pas la causalité. Son étude est une analyse statistique, non une identification d'acteurs.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      L'assurance WTC de Silverstein : 3,55 milliards en juillet 2001, 4,55 milliards perçus
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Larry Silverstein a finalisé l'acquisition du bail de 99 ans du WTC le 24 juillet 2001 — 49 jours avant les attaques. Le contrat incluait une clause d'assurance couvrant explicitement les actes terroristes pour un montant de 3,55 milliards de dollars. Après les attaques, Silverstein a plaidé devant les tribunaux que chaque avion constituait un « événement terroriste » séparé, lui permettant de réclamer le double — soit 7,1 milliards. Il a finalement obtenu environ 4,55 milliards de dollars en règlement amiable avec les assureurs en 2007.</p>
+        <p>Des documents judiciaires révèlent que Silverstein avait renégocié certaines clauses de l'assurance peu après l'acquisition du bail — modifications qui se sont avérées très favorables après les attaques. Silverstein avait également un long historique de conflits avec la Port Authority sur les coûts de maintenance des tours.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Le bail du WTC était en négociation depuis plusieurs années, impliquant plusieurs soumissionnaires, dont Vornado Realty Trust qui avait initialement remporté l'appel d'offres avant de se retirer. La clause terrorisme était une pratique standard dans l'immobilier commercial new-yorkais après l'attentat de 1993 au WTC. Le montant de l'assurance représentait la valeur de remplacement estimée des immeubles — une pratique normale.</p>
+        <p>Le règlement de 4,55 milliards (et non 7,1 milliards) s'est conclu après plusieurs années de procédures contradictoires impliquant des dizaines d'avocats, de juristes, d'experts et de témoins des deux côtés. Cette transparence judiciaire rend improbable qu'une mise en scène ait pu demeurer secrète. Silverstein a par ailleurs engagé plusieurs milliards de ses propres fonds dans la reconstruction du site — un risque financier qu'un comploteur ayant tout planifié n'aurait probablement pas pris.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 08 · ABSENCES -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="absences">
+  <div class="category-header">
+    <div class="cat-number">08</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Les absences miraculeuses ce jour-là</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Silverstein et sa famille absents du WTC le 11 septembre
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Larry Silverstein avait la réputation de prendre son petit-déjeuner presque chaque matin au restaurant <em>Windows on the World</em>, situé au 107e étage du WTC1 — l'un des restaurants les plus fréquentés du monde à l'époque, avec une vue panoramique sur New York. Ce matin du 11 septembre, il n'y était pas, en raison d'un rendez-vous médical. Ses deux enfants adultes, Roger et Lisa Silverstein, qui travaillaient également pour Silverstein Properties et se rendaient régulièrement au WTC, n'y étaient pas non plus ce matin-là selon plusieurs récits.</p>
+        <p>Le jour même, 73 personnes qui avaient réservé pour le petit-déjeuner au Windows on the World sont décédées. L'ensemble du restaurant — 175 personnes — a péri ce matin-là, piégé au-dessus de la zone d'impact. Que toute la famille Silverstein ait été absente ce matin précis est présenté comme une coïncidence statistiquement suspecte.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Silverstein a confirmé dans plusieurs interviews avoir eu un rendez-vous dermatologique ce matin-là, que sa femme l'avait convaincu de ne pas annuler. Ce type de rendez-vous médical banal est programmé des semaines à l'avance et n'a rien d'extraordinaire. Ses enfants n'étaient pas présents pour des raisons qui n'ont pas été rendues publiques en détail — mais des raisons ordinaires (réunion externe, déplacement) suffiraient à l'expliquer.</p>
+        <p>Le biais de confirmation joue un rôle majeur dans cet argument : environ 50 000 personnes travaillaient dans ou autour du WTC. En raison du hasard ordinaire — retards de métro, réunions externes, vacances, rendez-vous médicaux — un nombre significatif d'entre elles étaient absentes ce matin-là. On ne retient comme « suspects » que les absents dont on connaît le nom. Le fait que la famille Silverstein soit connue rend son absence visible là où des centaines d'autres absents passent inaperçus.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Willie Brown, des responsables du Pentagone et Salman Rushdie avertis de ne pas prendre l'avion
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Plusieurs personnalités publiques auraient reçu des avertissements avant les attaques :</p>
+        <ul>
+          <li><strong>Willie Brown (maire de San Francisco) :</strong> Le San Francisco Chronicle du 12 septembre 2001 rapporte que Brown a reçu un appel téléphonique la nuit précédente lui conseillant d'éviter de prendre l'avion le lendemain. Brown avait prévu de voyager ce jour-là.</li>
+          <li><strong>Responsables du Pentagone :</strong> Newsweek du 24 septembre 2001 rapporte que certains hauts responsables militaires du Pentagone avaient annulé des déplacements aériens la veille des attaques en raison de préoccupations sécuritaires non spécifiées.</li>
+          <li><strong>Salman Rushdie :</strong> The Guardian a rapporté que Rushdie s'était vu imposer des restrictions de vol par les autorités américaines dans les jours précédant les attaques.</li>
+          <li><strong>John Ashcroft :</strong> CBS News a rapporté le 26 juillet 2001 que le Procureur Général John Ashcroft avait cessé de prendre les vols commerciaux en faveur de jets gouvernementaux depuis juin 2001, sur recommandation du FBI liée à une menace terroriste.</li>
+        </ul>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Willie Brown :</strong> Brown a précisé que l'appel provenait d'un de ses conseillers en sécurité personnels, et non d'une source gouvernementale officielle. Cet avertissement général (sans mention d'attaque spécifique) est cohérent avec les alertes génériques sur la menace terroriste qui circulaient dans la communauté du renseignement depuis l'été 2001 — alertes qui ne mentionnaient pas de date, de lieu ou de méthode précis.</p>
+        <p><strong>Responsables du Pentagone :</strong> Ces informations ne sont pas corroborées par des noms ou des documents. Le Pentagone a démenti l'existence d'annulations généralisées liées à une alerte spécifique.</p>
+        <p><strong>Salman Rushdie :</strong> Les restrictions de vol imposées à Rushdie par les autorités américaines dataient de la fatwa iranienne de 1989 et relevaient de protocoles de sécurité pour personnes menacées — sans lien avec le 11 septembre.</p>
+        <p><strong>John Ashcroft :</strong> Le FBI a confirmé avoir déconseillé à Ashcroft de prendre des vols commerciaux suite à une menace non spécifiée en juin 2001 — bien avant les attaques. La Commission 9/11 a examiné cet épisode et n'y a trouvé aucun lien avec une connaissance préalable des attaques du 11 septembre spécifiquement.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 09 · ISRAÉLIENS -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="israeliens">
+  <div class="category-header">
+    <div class="cat-number">09</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Les ressortissants israéliens<br>&amp; les « danseurs »</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Les cinq Israéliens arrêtés en train de filmer les effondrements depuis East Rutherford
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Le 11 septembre 2001, cinq jeunes hommes ont été arrêtés sur une aire de stationnement à East Rutherford (New Jersey) après qu'une femme résidant dans un immeuble voisin a appelé la police en signalant les voir filmer les effondrements depuis le toit d'un camion de déménagement et sembler « festoyer ». Les cinq individus étaient Sivan Kurzberg, Paul Kurzberg, Yaron Schmuel, Oded Ellner et Omar Marmari — tous ressortissants israéliens, employés de la société de déménagement Urban Moving Systems.</p>
+        <p>Ils ont été détenus 71 jours — la durée de détention la plus longue de tout détenu du 11 septembre sur le sol américain sans inculpation. Lors de leur arrestation, ils auraient eu sur eux de multiples téléphones, un agenda avec des contacts en Arabie Saoudite, des billets d'avion vers l'Europe, ainsi que 4 700 dollars en espèces. Le propriétaire d'Urban Moving Systems, Dominik Suter, a fui aux États-Unis pour Israël le 14 septembre 2001 — avant la fin des interrogatoires. Deux des cinq hommes ont, selon ABC News, échoué à un test au détecteur de mensonge sur des questions relatives aux « actes terroristes » et à l'espionnage.</p>
+        <p>Forward Magazine, publication juive américaine respectée, a enquêté et rapporté en mars 2002 que deux des hommes étaient en réalité des agents de renseignement (Mossad) opérant sous couverture professionnelle. ABC News 20/20 a diffusé un reportage sur le sujet en juin 2002. Carl Cameron de Fox News avait diffusé une série de 4 reportages en décembre 2001 (retirés du site de Fox News depuis) sur un vaste réseau d'espionnage israélien aux États-Unis.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>Le FBI a mené une enquête approfondie sur les cinq individus. Ils ont finalement été expulsés vers Israël pour violations des réglementations d'immigration — non pour terrorisme ou espionnage. L'enquête n'a pas permis d'établir de lien entre eux et l'organisation des attaques ni de prouver une connaissance préalable. Urban Moving Systems a par la suite été fermée pour des irrégularités administratives.</p>
+        <p>Les comportements décrits — filmer les événements depuis un point de vue élevé — ont été observés chez de nombreux civils ce jour-là. La question de savoir si les individus « célébraient » ou simplement filmaient en état de choc reste débattue selon les témoins. L'un d'entre eux, Oded Ellner, a déclaré dans une interview à la télévision israélienne en 2002 : <em>« Notre travail était de documenter l'événement. »</em> — une phrase ambiguë qui a alimenté les théories.</p>
+        <p>La Commission 9/11 n'a trouvé aucune preuve d'implication israélienne dans l'organisation des attaques. Le gouvernement israélien a fermement démenti toute implication. L'ambassade d'Israël a fait pression pour la libération des cinq individus, qui ont finalement été rapatriés.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Le réseau des « étudiants en art » israéliens et le rapport DEA
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Entre 2000 et 2001, la DEA (Drug Enforcement Administration) a documenté la présence sur le territoire américain de plusieurs centaines de ressortissants israéliens se présentant comme « étudiants en art ». Ils vendaient des tableaux et décorations de porte en porte, ciblant notamment des installations militaires et gouvernementales. La DEA a produit un rapport interne de 61 pages — obtenu via FOIA et rendu public en 2002 — documentant des cas suspects dans au moins 40 villes américaines.</p>
+        <p>Le rapport note une proximité géographique troublante : plusieurs de ces « étudiants » vivaient dans les mêmes villes, voire les mêmes rues, que certains des futurs pirates de l'air — notamment à Hollywood (Floride), où Mohammed Atta et d'autres prenaient des cours de pilotage. La question posée dans le rapport est celle d'un éventuel suivi de surveillance des pirates de l'air par ces individus, et si oui, à quelles fins et pour le compte de qui.</p>
+        <p>Le Monde du 5 mars 2002, dans un article de Guillaume Dasquié et Jean-Charles Brisard, a documenté ce réseau de façon approfondie.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p>La DEA et le FBI ont enquêté et n'ont pas établi de lien opérationnel entre ce réseau et les attaques du 11 septembre. Le rapport DEA lui-même est présenté comme une compilation de signalements non vérifiés plutôt qu'une conclusion d'enquête. La proximité géographique avec des pirates de l'air en Floride est moins surprenante qu'elle n'y paraît : Hollywood (Floride) est une ville de 145 000 habitants avec une forte communauté d'expatriés du Moyen-Orient et d'Israël — et les pirates de l'air y vivaient comme n'importe quel étudiant.</p>
+        <p>Même si ces individus étaient effectivement des agents du renseignement israélien — ce que ni le FBI ni la CIA n'a confirmé officiellement — la question de leur mission reste ouverte. Surveiller des réseaux islamistes radicaux aux États-Unis serait cohérent avec les intérêts de sécurité israéliens, sans pour autant impliquer une connaissance ou une complicité dans les attaques.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      La rumeur des « 4 000 Juifs absents » — le plus clairement réfuté
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Peu après les attaques, une rumeur s'est répandue massivement dans les médias arabophones (notamment Al-Manar TV au Liban, dès le 17 septembre 2001) et sur Internet, affirmant que 4 000 employés juifs avaient été avertis de ne pas se rendre au travail ce matin-là via le réseau de messagerie instantanée israélien Odigo. Cette version a circulé dans des dizaines de pays comme preuve d'une connaissance préalable israélienne ou juive des attaques.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle — clairement réfuté</span></div>
+        <p>Cet argument est considéré par l'ensemble des fact-checkers, historiens et journalistes d'investigation comme l'un des plus factuellement faux du corpus conspirationniste sur le 11 septembre. Environ 400 personnes de confession juive ont perdu la vie dans les attaques — un nombre proportionnel à la composition démographique des employés du WTC et du quartier financier. Plusieurs rabbins et dirigeants communautaires juifs ont perdu des proches ce jour-là.</p>
+        <p>Le chiffre de 4 000 absences coordonnées est purement inventé et n'a aucune base documentaire. Concernant Odigo : l'entreprise a confirmé avoir reçu le 11 septembre — deux heures avant l'impact — deux messages anonymes vagues faisant référence à une attaque, sans indication précise de cible ou de méthode. Odigo a immédiatement alerté les autorités israéliennes et américaines. L'expéditeur n'a jamais été identifié. Rien ne prouve qu'il s'agissait d'une information préalable organisée plutôt que d'une menace générique ou d'une coïncidence.</p>
+        <p>Cet argument relève du registre antisémite classique — le mythe du complot juif mondial — et a été utilisé pour alimenter la haine dans de nombreux pays.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 10 · PENTAGONE -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="pentagon">
+  <div class="category-header">
+    <div class="cat-number">10</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">L'impact au Pentagone</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Un trou trop petit pour un Boeing 757 / pilote incapable / caméras confisquées
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Les premières photographies montrent un orifice d'entrée d'environ 18–20 mètres dans la façade du Pentagone — bien inférieur à l'envergure de 38 mètres du Boeing 757-200 (vol American Airlines 77). Thierry Meyssan (<em>L'Effroyable Imposture</em>, 2002) a été le premier à théoriser qu'il s'agissait d'un missile air-sol ou d'un avion militaire plus petit. L'absence de débris visibles de grandes dimensions de l'appareil dans les photographies initiales a renforcé cette thèse.</p>
+        <p>Par ailleurs, le FBI a saisi rapidement les bandes magnétiques de nombreuses caméras de surveillance aux alentours du Pentagone : la station-service Citgo voisine, l'hôtel Sheraton, et d'autres établissements. Les seules images publiées initialement (en 2002) montraient des séquences très courtes et peu explicites d'un objet indistinct percutant le bâtiment. Cette confiscation rapide a alimenté les soupçons.</p>
+        <p>Enfin, la question du pilote : Hani Hanjour, présenté comme le pilote du vol AA77, était notoirement peu qualifié (voir section 03 sur les pilotes). La manœuvre de 270° à grande vitesse pour frapper le Pentagone par son côté le moins peuplé (le côté en cours de rénovation) a été jugée extraordinairement précise pour un pilote médiocre.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Sur la taille du trou :</strong> Les experts en balistique et les ingénieurs expliquent que le trou initial de 18–20 mètres correspond à la zone de pénétration du <em>fuselage</em> de l'appareil. Les ailes d'un Boeing 757, en aluminium mince, se brisent et se fragmentent sur les murs extérieurs en béton renforcé plutôt que de les pénétrer. Les dommages latéraux causés par les ailes sont visibles sur les photographies plus larges et correspondent à l'envergure totale de l'appareil. L'angle d'impact (légèrement horizontal, quasi rase-mottes) a également concentré les dommages sur une zone limitée en hauteur.</p>
+        <p><strong>Sur les preuves :</strong> Des centaines de témoins oculaires ont vu un avion commercial percuter le Pentagone. Des fragments identifiés du Boeing 757 ont été retrouvés — roues du train d'atterrissage, morceaux de fuselage portant les couleurs d'American Airlines, pièces de moteur. L'ADN de tous les passagers et membres d'équipage du vol AA77 a été identifié. Les deux boites noires ont été récupérées et authentifiées par le NTSB.</p>
+        <p><strong>Sur les vidéos :</strong> En mai 2006 et en 2011, suite aux demandes FOIA de Judicial Watch et d'autres organisations, plusieurs vidéos supplémentaires ont été publiées — montrant un avion de ligne percutant le Pentagone, bien que l'angle et la résolution varient. La rareté des caméras ayant un angle direct s'explique par la localisation du Pentagone, hors des zones à forte densité de caméras de surveillance civiles.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 11 · VOL 93 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="vol93">
+  <div class="category-header">
+    <div class="cat-number">11</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">Le vol 93 en Pennsylvanie</div>
+    </div>
+    </div>
+
+  <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Un avion abattu par l'armée, non crashé par les passagers
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Plusieurs éléments alimentent les doutes sur le vol UA93 :</p>
+        <ul>
+          <li><strong>Le lapsus de Rumsfeld :</strong> Le 24 décembre 2004, lors d'un discours aux troupes américaines en Irak, le Secrétaire à la Défense Donald Rumsfeld a déclaré : <em>« […] the people who attacked the United States in New York, shot down the plane over Pennsylvania. »</em> Cette phrase (« abattu l'avion ») a été corrigée le lendemain par ses services, qui ont parlé d'une erreur de formulation.</li>
+          <li><strong>La dispersion des débris :</strong> Des débris du vol 93 ont été retrouvés sur une zone de 5 à 8 km² autour de Shanksville — une dispersion jugée inhabituelle par certains pour un crash vertical. Des morceaux de l'appareil ont été retrouvés à Indian Lake, à plus de 3 km du cratère principal.</li>
+          <li><strong>Les témoins d'un second avion :</strong> Plusieurs résidents de la région ont signalé avoir vu un autre avion dans le ciel au-dessus de Shanksville au moment du crash — tantôt décrit comme un jet militaire, tantôt comme un petit avion blanc.</li>
+          <li><strong>L'ordre d'abattre :</strong> Dick Cheney a bien donné ce matin-là un ordre d'abattre les avions détournés. Il a été documenté que cet ordre est arrivé aux pilotes de F-16 de la base Andrews 3 minutes seulement avant le crash du vol 93.</li>
+        </ul>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle</span></div>
+        <p><strong>Sur l'enregistreur de vol :</strong> Le CVR (Cockpit Voice Recorder) du vol UA93 a été récupéré et analysé. Il contient 31 minutes d'enregistrement — dont la lutte entre les passagers/équipage et les pirates de l'air dans le cockpit. On entend clairement plusieurs passagers tenter de reprendre le contrôle, les pirates de l'air débattant de faire s'écraser l'avion, et enfin l'impact final. Des familles de victimes ont pu écouter cet enregistrement en 2002. Il a été partiellement joué lors du procès Moussaoui en 2006.</p>
+        <p><strong>Sur la dispersion des débris :</strong> La dispersion sur plusieurs kilomètres est cohérente avec un crash à très grande vitesse (900 km/h) et sous un angle très prononcé (environ 40°). À cette vitesse, des pièces légères (papiers, vêtements, pièces de fuselage légères) sont projetées par l'onde de choc sur de grandes distances. Des enquêteurs du NTSB et du FBI ont confirmé que la distribution des débris est compatible avec un crash non explosif.</p>
+        <p><strong>Sur l'ordre d'abattre :</strong> Dick Cheney a confirmé avoir donné cet ordre — mais précise que les avions de chasse n'avaient pas encore rejoint le vol 93 quand il s'est crashé. La Commission 9/11 a conclu que l'ordre d'interception n'aurait de toute façon pas pu être exécuté à temps.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 12 · ÉCOLE BOOKER -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section-block" id="ecole">
+  <div class="category-header">
+    <div class="cat-number">12</div>
+    <div class="cat-title-block">
+      <div class="cat-eyebrow">Thème</div>
+      <div class="cat-title">L'école Booker &amp;<br>« Kite · Hit · Steel · Plane · Must »</div>
+    </div>
+    </div>
+
+    <div class="argument-card">
+    <div class="arg-title" onclick="toggle(this)">
+      Bush à Booker Elementary : les enfants lisaient « Kite · Hit · Steel · Plane · Must » — message codé ou coïncidence ?
+      <span class="toggle-btn">+</span>
+    </div>
+    <div class="arg-body">
+      <div class="col col-alt">
+        <div class="col-header"><span class="badge badge-alt">Thèse alternative</span></div>
+        <p>Le 11 septembre 2001 matin, le Président George W. Bush visitait la classe de Sandra Kay Daniels à l'Emma E. Booker Elementary School de Sarasota, Floride. C'est dans cette salle que son chef de cabinet Andrew Card lui a murmuré à l'oreille, à 9h05, la phrase désormais célèbre : <em>« A second plane hit the second tower. America is under attack. »</em></p>
+        <p>Avant cette interruption, les élèves de CE2 avaient commencé une session de lecture. Des vidéos virales, diffusées par millions sur YouTube depuis 2014 et relayées sur TikTok, soutiennent que les enfants récitaient à voix haute les mots : <em>« Kite — Hit — Steel — Plane — Must »</em>. Ces cinq mots, si on les réarrange, formeraient un message codé résumant l'opération du 11 septembre : un avion (kite = cerf-volant en argot pilote ?) doit frapper de l'acier (hit steel).</p>
+        <p>La théorie va plus loin : pourquoi Bush est-il resté assis dans cette classe pendant 7 minutes après avoir été informé des attaques ? Pour les conspirationnistes, cette immobilité anormale prouve soit qu'il savait (et attendait que l'opération se déroule), soit qu'il recevait des instructions codées. Certains ajoutent une dimension symbolique au livre <em>The Pet Goat</em> (le bouc émissaire dans certaines traditions ésotériques), présenté comme un rituel maçonnique ou satanique.</p>
+        <div class="sources"></div>
+      </div>
+      <div class="col col-off">
+        <div class="col-header"><span class="badge badge-off">Version officielle + fact-check détaillé</span></div>
+        <p><strong>Les mots réels récités par les enfants :</strong> Le fact-checker Lead Stories a analysé image par image la vidéo de la session de lecture. Les enfants récitaient des mots du livre <em>The Pet Goat</em> (Siegfried Reading Mastery, niveau 2) — dont le vocabulaire de ce passage comprend notamment « playing », « steal » (voler/dérober, non « steel »/acier), et d'autres mots courants. Les sous-titres des vidéos virales substituent des homophones ou des mots proches pour créer l'impression d'un message codé. La manipulation est acoustique : le spectateur, conditionné par les sous-titres, entend ce qu'on lui dit d'entendre.</p>
+        <p><strong>La chronologie réelle :</strong> L'argument est également basé sur une confusion temporelle. À 8h46, le premier avion percute la Tour Nord. Bush arrive à l'école Booker à environ 8h55, <em>sachant déjà</em> qu'un avion s'est écrasé sur une tour du WTC — son conseiller Karl Rove lui avait annoncé une « petite catastrophe aérienne » en route. La session de lecture commence alors que Bush connaît déjà l'existence d'un incident. Andrew Card lui annonce le second impact à 9h05. Bush reste dans la classe jusqu'à 9h12.</p>
+        <p><strong>Les 7 minutes d'immobilité :</strong> Bush a expliqué dans plusieurs interviews (et dans sa déposition devant la Commission 9/11) être resté assis pour ne pas provoquer de panique visible devant les caméras et pour ne pas brusquer les enfants. Son équipe de sécurité n'avait pas encore de plan d'action. Des agents du Secret Service présents ont confirmé qu'ils n'avaient pas encore déterminé si la Maison Blanche elle-même était une cible. Cette explication a été critiquée — même par des commentateurs républicains — comme une erreur de jugement, mais non comme une preuve de complicité.</p>
+        <p><strong>Sur <em>The Pet Goat</em> :</strong> Ce court texte de lecture éducative a été écrit par Siegfried Engelmann et publié dans un manuel scolaire. Il ne contient aucune dimension ésotérique. Son titre évoque simplement un enfant qui a un cabri comme animal de compagnie — l'interprétation symbolique est entièrement projetée par les conspirationnistes.</p>
+        <div class="sources"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- INDEX DES SOURCES -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="sources-index" id="sources-index">
+  <div class="sources-index-inner">
+    <div class="si-title">Index des sources</div>
+    <div class="si-sub">Liens vérifiés un par un · Cliquez pour accéder directement aux documents</div>
+    <div class="si-cats">
+      <button class="si-cat-btn active" onclick="filterSources('all')">Toutes</button>
+      <button class="si-cat-btn" onclick="filterSources('officiel')">Rapports officiels</button>
+      <button class="si-cat-btn" onclick="filterSources('alternatif')">Sources alternatives</button>
+      <button class="si-cat-btn" onclick="filterSources('presse')">Presse</button>
+      <button class="si-cat-btn" onclick="filterSources('academique')">Académique</button>
+      <button class="si-cat-btn" onclick="filterSources('factcheck')">Fact-check</button>
+    </div>
+    <div class="si-grid" id="si-grid">
+      <a class="si-item" href="https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation" target="_blank" data-cat="officiel"><span class="si-item-title">NIST — Index de tous les rapports WTC (tours 1&2 et WTC 7)</span><span class="si-item-meta">Rapport officiel</span><span class="si-item-url">nist.gov</span></a>
+      <a class="si-item" href="https://www.nist.gov/publications/federal-building-and-fire-safety-investigation-world-trade-center-disaster-final-report" target="_blank" data-cat="officiel"><span class="si-item-title">NIST NCSTAR 1 — Rapport final effondrement tours WTC (2005)</span><span class="si-item-meta">Rapport officiel</span><span class="si-item-url">nist.gov/publications</span></a>
+      <a class="si-item" href="https://www.nist.gov/publications/final-report-collapse-world-trade-center-building-7-federal-building-and-fire-safety-0" target="_blank" data-cat="officiel"><span class="si-item-title">NIST NCSTAR 1A — Rapport final effondrement WTC 7 (2008)</span><span class="si-item-meta">Rapport officiel</span><span class="si-item-url">nist.gov/publications</span></a>
+      <a class="si-item" href="https://www.nist.gov/world-trade-center-investigation" target="_blank" data-cat="officiel"><span class="si-item-title">NIST — Page principale investigation WTC (FAQ, vidéos, données)</span><span class="si-item-meta">Rapport officiel</span><span class="si-item-url">nist.gov</span></a>
+      <a class="si-item" href="https://9-11commission.gov/report/" target="_blank" data-cat="officiel"><span class="si-item-title">Commission 9/11 — Rapport final officiel (PDF téléchargeable)</span><span class="si-item-meta">Rapport officiel</span><span class="si-item-url">9-11commission.gov</span></a>
+      <a class="si-item" href="https://www.archives.gov/research/9-11" target="_blank" data-cat="officiel"><span class="si-item-title">Archives nationales US — Dossiers complets de la Commission 9/11</span><span class="si-item-meta">Archives officielles</span><span class="si-item-url">archives.gov</span></a>
+      <a class="si-item" href="https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials" target="_blank" data-cat="officiel"><span class="si-item-title">FBI Vault — Dossiers déclassifiés sur les attaques du 11/09</span><span class="si-item-meta">Documents officiels FOIA</span><span class="si-item-url">vault.fbi.gov</span></a>
+      <a class="si-item" href="https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials/9-11-material-released-in-response-to-executive-order-14040" target="_blank" data-cat="officiel"><span class="si-item-title">FBI — Documents déclassifiés décret 14040 (liens saoudiens)</span><span class="si-item-meta">Documents officiels déclassifiés</span><span class="si-item-url">vault.fbi.gov</span></a>
+      <a class="si-item" href="https://www.cia.gov/readingroom/document/0001109885" target="_blank" data-cat="officiel"><span class="si-item-title">CIA — PDB 6 août 2001 : « Bin Laden Determined to Strike in US »</span><span class="si-item-meta">Document déclassifié</span><span class="si-item-url">cia.gov/readingroom</span></a>
+      <a class="si-item" href="https://www.cdc.gov/wtc/index.html" target="_blank" data-cat="officiel"><span class="si-item-title">CDC — World Trade Center Health Program</span><span class="si-item-meta">Programme officiel de santé</span><span class="si-item-url">cdc.gov/wtc</span></a>
+      <a class="si-item" href="https://www.congress.gov/bill/111th-congress/house-bill/847" target="_blank" data-cat="officiel"><span class="si-item-title">James Zadroga 9/11 Health and Compensation Act (2011)</span><span class="si-item-meta">Législation officielle</span><span class="si-item-url">congress.gov</span></a>
+      <a class="si-item" href="https://irp.fas.org/congress/2002_rpt/911rept.pdf" target="_blank" data-cat="officiel"><span class="si-item-title">Joint Inquiry du Congrès (2002) — inclut les 28 pages saoudiennes (PDF)</span><span class="si-item-meta">Rapport officiel · PDF</span><span class="si-item-url">irp.fas.org</span></a>
+      <a class="si-item" href="https://www.irmep.org/ila/forrel/framing/DEAreport.pdf" target="_blank" data-cat="officiel"><span class="si-item-title">DEA — Rapport FOIA sur les « étudiants israéliens » aux USA (2001)</span><span class="si-item-meta">Document officiel FOIA · PDF</span><span class="si-item-url">irmep.org</span></a>
+      <a class="si-item" href="https://www.ae911truth.org" target="_blank" data-cat="alternatif"><span class="si-item-title">AE911Truth — Architects & Engineers for 9/11 Truth</span><span class="si-item-meta">Organisation alternative · 3 000+ professionnels</span><span class="si-item-url">ae911truth.org</span></a>
+      <a class="si-item" href="https://www.ae911truth.org/evidence/evidence-overview" target="_blank" data-cat="alternatif"><span class="si-item-title">AE911Truth — Synthèse des preuves physiques (thermite, acier, chute libre)</span><span class="si-item-meta">Source alternative · preuves forensiques</span><span class="si-item-url">ae911truth.org/evidence</span></a>
+      <a class="si-item" href="https://ine.uaf.edu/wtc7" target="_blank" data-cat="alternatif"><span class="si-item-title">UAF — Étude Hulsey sur le WTC 7 (2020) + données téléchargeables</span><span class="si-item-meta">Étude universitaire alternative · Univ. Alaska Fairbanks</span><span class="si-item-url">ine.uaf.edu/wtc7</span></a>
+      <a class="si-item" href="https://pilotsfor911truth.org/" target="_blank" data-cat="alternatif"><span class="si-item-title">Pilots for 9/11 Truth — page principale</span><span class="si-item-meta">Organisation alternative · pilotes professionnels</span><span class="si-item-url">pilotsfor911truth.org</span></a>
+      <a class="si-item" href="https://pilotsfor911truth.org/techpaperAA77/" target="_blank" data-cat="alternatif"><span class="si-item-title">Pilots for 9/11 Truth — Analyse FDR vol AA77 / Pentagone</span><span class="si-item-meta">Analyse alternative · données boîtes noires</span><span class="si-item-url">pilotsfor911truth.org/techpaperAA77</span></a>
+      <a class="si-item" href="https://www.journalof911studies.com/" target="_blank" data-cat="alternatif"><span class="si-item-title">Journal of 9/11 Studies — articles peer-reviewed alternatifs (depuis 2006)</span><span class="si-item-meta">Publication alternative</span><span class="si-item-url">journalof911studies.com</span></a>
+      <a class="si-item" href="https://911research.wtc7.net" target="_blank" data-cat="alternatif"><span class="si-item-title">911Research — analyse alternative des effondrements (Jim Hoffman)</span><span class="si-item-meta">Site alternatif</span><span class="si-item-url">911research.wtc7.net</span></a>
+      <a class="si-item" href="https://www.sourcewatch.org/index.php/Destruction_of_evidence_at_Ground_Zero" target="_blank" data-cat="alternatif"><span class="si-item-title">SourceWatch — Destruction des preuves à Ground Zero (acier exporté)</span><span class="si-item-meta">Documentation alternative</span><span class="si-item-url">sourcewatch.org</span></a>
+      <a class="si-item" href="https://www.ratical.org/ratville/CAH/RebuildingAmericasDefenses.pdf" target="_blank" data-cat="alternatif"><span class="si-item-title">PNAC — Rebuilding America's Defenses (1997) · mention « new Pearl Harbor »</span><span class="si-item-meta">Think tank néoconservateur · PDF</span><span class="si-item-url">ratical.org</span></a>
+      <a class="si-item" href="https://web.archive.org/web/19990423170939/http://www.israeleconomy.org/strat1.htm" target="_blank" data-cat="alternatif"><span class="si-item-title">« A Clean Break » (1996) — document rédigé pour Netanyahou</span><span class="si-item-meta">Document politique archivé</span><span class="si-item-url">web.archive.org</span></a>
+      <a class="si-item" href="https://www.nytimes.com/packages/html/nyregion/20050812_WTC_GRAPHIC/" target="_blank" data-cat="presse"><span class="si-item-title">NY Times — FDNY Oral History : 503 entretiens de pompiers (FOIA, 2005)</span><span class="si-item-meta">Presse · documents FOIA</span><span class="si-item-url">nytimes.com</span></a>
+      <a class="si-item" href="https://forward.com/news/4928/spy-rumors-fly-on-gusts-of-truth/" target="_blank" data-cat="presse"><span class="si-item-title">Forward Magazine — Les 5 Israéliens · « Spy Rumors Fly on Gusts of Truth » (2002)</span><span class="si-item-meta">Presse · enquête</span><span class="si-item-url">forward.com</span></a>
+      <a class="si-item" href="https://www.salon.com/2007/05/07/dancing_israelis/" target="_blank" data-cat="presse"><span class="si-item-title">Salon — « The Israeli Art Student Mystery » (Ketcham, 2007)</span><span class="si-item-meta">Presse · enquête</span><span class="si-item-url">salon.com</span></a>
+      <a class="si-item" href="https://theintercept.com/2022/09/11/9-11-bush-interview-commission/" target="_blank" data-cat="presse"><span class="si-item-title">The Intercept — Interview déclassifiée Bush par la Commission 9/11 (2022)</span><span class="si-item-meta">Presse · document déclassifié</span><span class="si-item-url">theintercept.com</span></a>
+      <a class="si-item" href="https://www.cbsnews.com/news/ashcroft-flying-high/" target="_blank" data-cat="presse"><span class="si-item-title">CBS News — Ashcroft : restrictions de vol pré-11/09 (juillet 2001)</span><span class="si-item-meta">Presse</span><span class="si-item-url">cbsnews.com</span></a>
+      <a class="si-item" href="https://www.sfgate.com/news/article/Willie-Brown-got-low-key-warning-about-air-travel-2876742.php" target="_blank" data-cat="presse"><span class="si-item-title">SF Gate — Willie Brown averti de ne pas prendre l'avion (12 sept. 2001)</span><span class="si-item-meta">Presse</span><span class="si-item-url">sfgate.com</span></a>
+      <a class="si-item" href="https://www.youtube.com/watch?v=RkVBxAlFqiQ" target="_blank" data-cat="presse"><span class="si-item-title">Jon Stewart — témoignage au Sénat pour le Zadroga Act (2019)</span><span class="si-item-meta">Vidéo YouTube</span><span class="si-item-url">youtube.com</span></a>
+      <a class="si-item" href="https://transforming-classification.blogs.archives.gov/2022/11/09/declassified-9-11-commission-interviews-with-bush-and-cheney/" target="_blank" data-cat="presse"><span class="si-item-title">Archives nationales — Interviews déclassifiées Bush &amp; Cheney par la Commission 9/11</span><span class="si-item-meta">Blog Archives nationales US</span><span class="si-item-url">archives.gov</span></a>
+      <a class="si-item" href="https://costsofwar.watson.brown.edu/" target="_blank" data-cat="academique"><span class="si-item-title">Costs of War Project (Brown University) — 8 000 milliards $ de guerres post-11/09</span><span class="si-item-meta">Recherche universitaire</span><span class="si-item-url">costsofwar.watson.brown.edu</span></a>
+      <a class="si-item" href="https://costsofwar.watson.brown.edu/findings" target="_blank" data-cat="academique"><span class="si-item-title">Costs of War — Synthèse des résultats (coûts humains, financiers, politiques)</span><span class="si-item-meta">Recherche universitaire</span><span class="si-item-url">costsofwar.watson.brown.edu/findings</span></a>
+      <a class="si-item" href="https://www.civil.northwestern.edu/people/bazant/PDFs/Papers/340.pdf" target="_blank" data-cat="academique"><span class="si-item-title">Bažant &amp; Zhou — Why Did the WTC Collapse? (ASCE, 2002, PDF)</span><span class="si-item-meta">Article académique · génie civil · PDF direct</span><span class="si-item-url">civil.northwestern.edu</span></a>
+      <a class="si-item" href="https://www.civil.northwestern.edu/people/bazant/PDFs/Papers/404.pdf" target="_blank" data-cat="academique"><span class="si-item-title">Bažant, Le &amp; Greening — Collapse of WTC Towers (ASCE, 2008, PDF)</span><span class="si-item-meta">Article académique · PDF direct</span><span class="si-item-url">civil.northwestern.edu</span></a>
+      <a class="si-item" href="https://ascelibrary.org/doi/10.1061/%28ASCE%29ST.1943-541X.0002537" target="_blank" data-cat="academique"><span class="si-item-title">Irfanoglu et al. — Réponse critique au rapport Hulsey (ASCE, 2020)</span><span class="si-item-meta">Article académique · génie structurel</span><span class="si-item-url">ascelibrary.org</span></a>
+      <a class="si-item" href="https://www.jstor.org/stable/10.1086/503645" target="_blank" data-cat="academique"><span class="si-item-title">Poteshman — Put options inhabituels avant le 11/09 (Journal of Business, 2006)</span><span class="si-item-meta">Article académique · finance</span><span class="si-item-url">jstor.org</span></a>
+      <a class="si-item" href="https://en.wikipedia.org/wiki/NIST_World_Trade_Center_Disaster_Investigation" target="_blank" data-cat="academique"><span class="si-item-title">Wikipedia — Synthèse complète de l'investigation NIST WTC (avec sources)</span><span class="si-item-meta">Encyclopédie · sources multiples</span><span class="si-item-url">wikipedia.org</span></a>
+      <a class="si-item" href="https://leadstories.com/hoax-alert/2022/11/fact-check-kids-reading-words-on-9-11-is-not-proof-of-conspiracy.html" target="_blank" data-cat="factcheck"><span class="si-item-title">Lead Stories — Fact-check école Booker « Kite Hit Steel Plane Must » (2022)</span><span class="si-item-meta">Fact-check</span><span class="si-item-url">leadstories.com</span></a>
+      <a class="si-item" href="https://www.snopes.com/fact-check/building-7-collapse/" target="_blank" data-cat="factcheck"><span class="si-item-title">Snopes — WTC 7 : Silverstein a-t-il admis une démolition contrôlée ?</span><span class="si-item-meta">Fact-check</span><span class="si-item-url">snopes.com</span></a>
+      <a class="si-item" href="https://www.snopes.com/fact-check/israelis-absent-911/" target="_blank" data-cat="factcheck"><span class="si-item-title">Snopes — La rumeur des « 4 000 Juifs absents » du WTC le 11/09</span><span class="si-item-meta">Fact-check</span><span class="si-item-url">snopes.com</span></a>
+      <a class="si-item" href="https://www.snopes.com/list/10-911-conspiracies-that-still-persist-today/" target="_blank" data-cat="factcheck"><span class="si-item-title">Snopes — 10 théories du complot sur le 11/09 qui persistent encore</span><span class="si-item-meta">Fact-check · synthèse</span><span class="si-item-url">snopes.com</span></a>
+      <a class="si-item" href="https://skeptoid.com/episodes/4796" target="_blank" data-cat="factcheck"><span class="si-item-title">Skeptoid — 9/11 Truthers, 20 ans après (analyse des théories persistantes)</span><span class="si-item-meta">Fact-check · analyse cognitive</span><span class="si-item-url">skeptoid.com</span></a>
+      <a class="si-item" href="https://skeptoid.com/episodes/85" target="_blank" data-cat="factcheck"><span class="si-item-title">Skeptoid — WTC 7 : The Lies Come Crashing Down</span><span class="si-item-meta">Fact-check · WTC 7</span><span class="si-item-url">skeptoid.com</span></a>
+      <a class="si-item" href="https://skeptoid.com/episodes/354" target="_blank" data-cat="factcheck"><span class="si-item-title">Skeptoid — Le Pentagone et le missile : démontage de la théorie</span><span class="si-item-meta">Fact-check · Pentagone</span><span class="si-item-url">skeptoid.com</span></a>
+      <a class="si-item" href="https://skeptoid.com/episodes/22" target="_blank" data-cat="factcheck"><span class="si-item-title">Skeptoid — Vol 93 : le scepticisme sur l'abattage par l'armée</span><span class="si-item-meta">Fact-check · vol 93</span><span class="si-item-url">skeptoid.com</span></a>
+      <a class="si-item" href="https://www.factcheck.org/issue/911/" target="_blank" data-cat="factcheck"><span class="si-item-title">FactCheck.org — Toutes les vérifications liées au 11/09</span><span class="si-item-meta">Fact-check</span><span class="si-item-url">factcheck.org</span></a>
+      <a class="si-item" href="https://www.metabunk.org/threads/debunked-kids-saying-kite-hit-steel-plane-must-in-class-on-9-11.2626/" target="_blank" data-cat="factcheck"><span class="si-item-title">Metabunk — Débunking « Kite Hit Steel Plane Must » (analyse vidéo)</span><span class="si-item-meta">Fact-check technique</span><span class="si-item-url">metabunk.org</span></a>
+      <a class="si-item" href="https://www.cfr.org/blog/seven-resources-debunking-911-conspiracy-theories" target="_blank" data-cat="factcheck"><span class="si-item-title">Council on Foreign Relations — 7 ressources pour déconstruire les théories 11/09</span><span class="si-item-meta">Fact-check · géopolitique</span><span class="si-item-url">cfr.org</span></a>
+    </div><!-- /si-grid -->
+  </div>
+</div>
+
+
+
+<footer>
+  <div class="footer-inner">
+    <p>Dossier 11·09·2001 — Version détaillée</p>
+    <p>Classé par impact sur le discours officiel · Sources vérifiables</p>
+    <p>Aucune position éditoriale · 2025</p>
+  </div>
+</footer>
+
+<script>
+function toggle(titleEl) {
+  const card = titleEl.closest('.argument-card');
+  const body = card.querySelector('.arg-body');
+  const isOpen = body.classList.contains('visible');
+  body.classList.toggle('visible', !isOpen);
+  titleEl.classList.toggle('open', !isOpen);
+}
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = (doc.scrollTop || document.body.scrollTop) / (doc.scrollHeight - doc.clientHeight) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = `${i * 0.05}s`;
+      entry.target.classList.add('visible-card');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.argument-card').forEach(el => observer.observe(el));
+
+function showPanel(id) {
+  document.querySelectorAll('.ben-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ben-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+function filterSources(cat) {
+  const items = document.querySelectorAll('.si-item');
+  items.forEach(item => {
+    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.si-cat-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+</script>
+</body>
+</html>
